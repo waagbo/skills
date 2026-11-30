@@ -13,9 +13,11 @@ Reachable only when you type them (Claude Code: `disable-model-invocation: true`
 - **[setup-agent-skills](./setup-agent-skills/SKILL.md)**: Configure this repo for the engineering skills (issue tracker, triage labels, domain doc layout, diagram tool and theme). Run once per repo.
 - **[kickoff](./kickoff/SKILL.md)**: Start a project or a large effort in one session: a story map in `MAP.md`, a technical baseline in `TECH.md`, and a running walking skeleton.
 - **[slice](./slice/SKILL.md)**: Build the next slice from `MAP.md` end to end: just enough questions, a picture, the code, a demo, and an updated map.
-- **[to-tickets](./to-tickets/SKILL.md)**: Break a slice, plan, or conversation into a set of tracer-bullet tickets, each declaring its blocking edges, whether as text in a local file or as native blocking links on a real tracker.
+- **[to-spec](./to-spec/SKILL.md)**: Turn the current conversation, or a slice from `MAP.md`, into a spec and publish it to the issue tracker. The plan-first route.
+- **[to-tickets](./to-tickets/SKILL.md)**: Break a spec, slice, or conversation into a set of tracer-bullet tickets, each declaring its blocking edges, whether as text in a local file or as native blocking links on a real tracker.
 - **[implement](./implement/SKILL.md)**: Build the work described by a slice, an issue, or a set of tickets, driving `/tdd` at pre-agreed seams and closing out with `/code-review` before committing.
-- **[implement-spec](./implement-spec/SKILL.md)**: Implement a ticketed slice on one integration branch. Works the tickets as a task graph, running implementer subagents across the ready frontier for maximum concurrency, then closes out with `/code-review`.
+- **[implement-spec](./implement-spec/SKILL.md)**: Implement a ticketed spec or slice on one integration branch. Works the tickets as a task graph, running implementer subagents across the ready frontier for maximum concurrency, then closes out with `/code-review`.
+- **[wayfinder](./wayfinder/SKILL.md)**: Plan a huge, foggy effort (more than one agent session can hold) as a decision map of decision tickets on the issue tracker, resolved one at a time until the way is clear. The plan-first route; it hands off onto `MAP.md` or into `/to-spec`.
 - **[retro](./retro/SKILL.md)**: Suggest improvements to the coding agent's environment (navigation, automated checks, coding standards, steering files, tooling) after a session, most severe first.
 
 ## Model-invoked

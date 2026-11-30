@@ -21,11 +21,12 @@ Read `MAP.md`, `TECH.md` and `GLOSSARY.md`. Take the slice the user named, or th
 
 Call the Skill tool for "grilling", "domain-modeling" and "tech-stack", with the grilling **scope** set to this slice. One round is normal. A second means a one-way door turned up. Anything the slice does not force goes to **Parked** in `MAP.md`.
 
-Three exits from a question worth knowing:
+Four exits from a question worth knowing:
 
 - **Cheaper to build than to ask**: call the Skill tool with "prototype", or build the obvious version and let the demo decide.
 - **Hangs on a fact**: look it up, or dispatch `research` with a fresh context window.
 - **The slice is too big for one session**: split it in `MAP.md` and take the first half. When the pieces can be built in parallel, `/to-tickets` and `/implement-spec` are the off-ramp.
+- **The questions will not stay inside the slice**: one-way doors keep turning up that reach across several slices, or other people have to agree before anything is built. Stop, park what is open in `MAP.md`, and tell the user this one belongs to the plan-first route: `/wayfinder` for the decisions, or `/grill-with-docs` then `/to-spec` for a document to agree. Either comes back to the map as slices.
 
 ### 3. Draw
 

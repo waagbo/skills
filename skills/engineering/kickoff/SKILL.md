@@ -17,6 +17,8 @@ Call the Skill tool for "grilling", "domain-modeling", "mapping", "tech-stack" a
 
 Explore the repo before asking anything. On an existing codebase, the stack, the feedback loops and most of the backbone are facts: derive them and write them down (`tech-stack`, `mapping`). On an empty one, move on.
 
+Planning that already exists is a fact too. A spec, a set of tickets, or a wayfinder decision map on the issue tracker is a source to read, never a thing to redo: derive the destination, the backbone and the slices from it, and point each slice at the issues it came from. Steps 2 and 3 then only confirm the order and fill what the plan left open.
+
 ### 2. Name the destination
 
 Grill with the **scope** set to the destination alone: who it is for, what they can do once it is reached, what the first release leaves out. One round, two at most. Write the **Destination** into `MAP.md`.

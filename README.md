@@ -6,11 +6,13 @@ Agent skills for building software the agile way: decide just enough, get to run
 
 This is a fork of [Matt Pocock's skills](https://github.com/mattpocock/skills) ([aihero.dev/skills](https://www.aihero.dev/skills)). The original set gives a coding agent structure: a grilling interview to align on what to build, a shared domain language, test-driven development, and care for the design of the code. All of that is kept here, and the credit for it belongs upstream.
 
-What changes is the shape of the flow. Upstream plans first: grill until every branch is resolved, write the spec, cut the tickets, then implement. That is thorough, and it can take days of discussion before anything runs. This fork plans in the same unit it builds in, the **slice**, and puts three things at the centre:
+What changes is the default shape of the flow. Upstream plans first: grill until every branch is resolved, write the spec, cut the tickets, then implement. That is thorough, and it can take days of discussion before anything runs. This fork plans in the same unit it builds in, the **slice**, and puts three things at the centre:
 
 - **Agile by default.** [`/kickoff`](./skills/engineering/kickoff/SKILL.md) reaches a running walking skeleton in one session. [`/slice`](./skills/engineering/slice/SKILL.md) then builds one slice at a time, and each ends in a demo that reshapes the plan.
 - **The tech stack is written down.** [`TECH.md`](./skills/engineering/tech-stack/SKILL.md) holds the stack with a why per choice, technical requirements that each name the check that verifies them, and the feedback-loop commands the agent runs.
 - **The plan is drawn.** [`MAP.md`](./skills/engineering/mapping/SKILL.md) holds a story map of the slices, and every diagram is a [draw.io or Mermaid source](./skills/engineering/diagramming/SKILL.md) with a PNG render beside it, in one theme.
+
+The plan-first route is still here for the work that needs it: [`/to-spec`](./skills/engineering/to-spec/SKILL.md) and [`/wayfinder`](./skills/engineering/wayfinder/SKILL.md) ship in the same plugin, and you can cross between the two routes at any slice, because both land on the same `MAP.md`. See [Two routes, one map](#two-routes-one-map).
 
 The skills are still small, easy to adapt, and composable, and they work with any model. Sections #1 to #4 of [Why These Skills Exist](#why-these-skills-exist) are the upstream author's reasoning in his own words, and they still hold. Section #5 is what this fork adds.
 
@@ -216,6 +218,17 @@ And crucially, [`/improve-codebase-architecture`](./skills/engineering/improve-c
 - Three living files carry the project between sessions, so nothing has to be decided up front to be remembered: [`MAP.md`](./skills/engineering/mapping/SKILL.md) (the story map), [`TECH.md`](./skills/engineering/tech-stack/SKILL.md) (the stack, the technical requirements, the feedback loops) and `GLOSSARY.md`.
 - The plan is drawn, never only described: [`/diagramming`](./skills/engineering/diagramming/SKILL.md) keeps draw.io or Mermaid sources with PNG renders beside them, in one theme.
 
+### Two routes, one map
+
+The agile loop is the default, not the only road. Some work should be settled on paper before it is built: decisions that are one-way doors across many slices, work other people have to agree or estimate, work you are handing over. For that, the **plan-first route** is one command away.
+
+| You are | You want | Do this |
+| --- | --- | --- |
+| On the loop, at a slice that has to be settled whole | Plan-first, for that piece | [`/to-spec`](./skills/engineering/to-spec/SKILL.md) naming the slice, then [`/to-tickets`](./skills/engineering/to-tickets/SKILL.md) and [`/implement-spec`](./skills/engineering/implement-spec/SKILL.md). For an effort too foggy to slice, [`/wayfinder`](./skills/engineering/wayfinder/SKILL.md) |
+| Holding a spec, tickets, or a cleared wayfinder map | The loop | [`/kickoff`](./skills/engineering/kickoff/SKILL.md), or [`/mapping`](./skills/engineering/mapping/SKILL.md) where a `MAP.md` exists. It turns what you have into slices. Then [`/slice`](./skills/engineering/slice/SKILL.md) |
+
+Nothing needs migrating in either direction. Both routes use the same `GLOSSARY.md`, ADRs, tracker config and labels, and every piece of work in flight shows on `MAP.md`, whichever route is building it. [`/ask-agent`](./skills/engineering/ask-agent/SKILL.md) tells you which route fits.
+
 ### Summary
 
 Software engineering fundamentals matter more than ever. These skills condense them into repeatable practices, and this fork arranges those practices into a loop short enough that running software, not a plan, is what you react to.
@@ -237,9 +250,11 @@ Daily code work.
 - **[setup-agent-skills](./skills/engineering/setup-agent-skills/SKILL.md)**: Configure this repo for the engineering skills (issue tracker, triage labels, domain doc layout, diagram tool and theme). Run once per repo before using the other engineering skills.
 - **[kickoff](./skills/engineering/kickoff/SKILL.md)**: Start a project or a large effort in one session: a story map in `MAP.md`, a technical baseline in `TECH.md`, and a running walking skeleton.
 - **[slice](./skills/engineering/slice/SKILL.md)**: Build the next slice from `MAP.md` end to end: just enough questions, a picture, the code via `/tdd` and `/code-review`, a demo, and an updated map.
-- **[to-tickets](./skills/engineering/to-tickets/SKILL.md)**: Break a slice, plan, or conversation into a set of tracer-bullet tickets, each declaring its blocking edges, written as text in a local file, or as native blocking links on a real tracker.
+- **[to-spec](./skills/engineering/to-spec/SKILL.md)**: Turn the current conversation, or a slice from `MAP.md`, into a spec and publish it to the issue tracker. No interview, just synthesizes what you've already discussed. The plan-first route.
+- **[to-tickets](./skills/engineering/to-tickets/SKILL.md)**: Break a spec, slice, or conversation into a set of tracer-bullet tickets, each declaring its blocking edges, written as text in a local file, or as native blocking links on a real tracker.
 - **[implement](./skills/engineering/implement/SKILL.md)**: Build the work described by a slice, an issue, or a set of tickets, driving `/tdd` at pre-agreed seams and closing out with `/code-review` before committing.
-- **[implement-spec](./skills/engineering/implement-spec/SKILL.md)**: Implement a ticketed slice on one integration branch. Works the tickets as a task graph, running implementer subagents across the ready frontier for maximum concurrency, then closes out with `/code-review`.
+- **[implement-spec](./skills/engineering/implement-spec/SKILL.md)**: Implement a ticketed spec or slice on one integration branch. Works the tickets as a task graph, running implementer subagents across the ready frontier for maximum concurrency, then closes out with `/code-review`.
+- **[wayfinder](./skills/engineering/wayfinder/SKILL.md)**: Plan a huge, foggy effort, more than one agent session can hold, as a decision map of decision tickets on the issue tracker, and resolve them one at a time until the way is clear. The plan-first route; it hands off onto `MAP.md` or into `/to-spec`.
 - **[retro](./skills/engineering/retro/SKILL.md)**: Suggest improvements to the coding agent's environment (navigation, automated checks, coding standards, steering files, tooling) after a session, most severe first.
 
 **Model-invoked**
@@ -271,5 +286,5 @@ General workflow tools, not code-specific.
 
 **Model-invoked**
 
-- **[grilling](./skills/productivity/grilling/SKILL.md)**: Interview the user relentlessly about a plan, decision, or idea until every branch of the design tree is asked, assumed or parked. It stays inside a scope, asks only one-way doors, and sketches structural options. The reusable interview primitive behind `kickoff`, `slice`, `grill-me`, `grill-with-docs`, `triage` and `improve-codebase-architecture`.
+- **[grilling](./skills/productivity/grilling/SKILL.md)**: Interview the user relentlessly about a plan, decision, or idea until every branch of the design tree is asked, assumed or parked. It stays inside a scope, asks only one-way doors, and sketches structural options. The reusable interview primitive behind `kickoff`, `slice`, `grill-me`, `grill-with-docs`, `triage`, `wayfinder` and `improve-codebase-architecture`.
 - **[writing-for-agents](./skills/productivity/writing-for-agents/SKILL.md)**: Writing documents for agents: skills, AGENTS.md/CLAUDE.md, and any doc an agent reaches by a pointer.

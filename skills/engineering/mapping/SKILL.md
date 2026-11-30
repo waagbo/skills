@@ -36,6 +36,16 @@ Update `MAP.md` in the moment, never in a batch:
 - A two-way door the agent took without asking goes under **Assumptions**, so the user can overrule it at the demo. Clear the entry once the user has seen it.
 - Order is the user's decision: propose a re-order with the reason, and move the rows once they agree.
 
+## From a spec or a decision map
+
+The map is fed by the plan-first route as well as by `/kickoff`. When a spec, a set of tickets, or a cleared wayfinder decision map already describes the work, read it and derive slices from it:
+
+- Group the spec's user stories, or the tickets, into end-to-end slices, and order them thinnest first. One slice usually takes several stories.
+- Wrap each slice's name in a link to the spec or tickets it came from. Leave the source untouched: the spec stays the agreed whole, and the map is the order it gets built in.
+- Stories the spec holds but nobody needs soon go to **Later**, as fog.
+
+The other direction is a pointer too: when `/to-spec` writes a spec for a slice, that slice's name links to it.
+
 ## Tracker pointers
 
 `MAP.md` owns each slice's identity and its place in the order. The issue tracker is optional per slice: add a pointer when a slice gets an issue of its own, or when `/to-tickets` breaks it into tickets. Refer to a slice by its name, with the link wrapped inside the name. Where the tracker and the map disagree about scope or order, the map is right, and the tracker is what gets fixed.

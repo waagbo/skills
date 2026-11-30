@@ -10,7 +10,7 @@ You don't remember every skill, so ask.
 
 Before stating what a skill does or recommending a step be skipped, read that skill's SKILL.md: the summaries here are for orientation only.
 
-A **flow** is a path through the skills. Most paths run along one **main flow**, a loop, and two **on-ramps** merge onto it. Everything else is standalone, or a vocabulary layer that runs underneath.
+A **flow** is a path through the skills. Most paths run along one **main flow**, a loop. A second, **plan-first route** reaches the same place by settling the work on paper first, and the two cross freely. Two **on-ramps** merge onto them. Everything else is standalone, or a layer that runs underneath.
 
 ## The main flow: idea → running code → the next slice
 
@@ -48,11 +48,39 @@ Not everything needs the map. A change you can describe in a sentence goes strai
 
 Inside any slice, or before one:
 
-- **`/grill-with-docs`** is the open-ended interview, for an idea that needs more thought than one slice's worth of questions before it earns a place on the map. It is stateful, retaining what it learns in `GLOSSARY.md` and ADRs. Scope it, or it will try to resolve everything: that is the waterfall this flow exists to avoid.
+- **`/grill-with-docs`** is the open-ended interview, for an idea that needs more thought than one slice's worth of questions before it earns a place on the map. It is stateful, retaining what it learns in `GLOSSARY.md` and ADRs. Scope it to the idea in hand. Unscoped, it resolves every branch before anything is built, which is the plan-first route below.
 - **`/prototype`** answers a question that needs something runnable (state, business logic, a UI you have to see) with throwaway code.
 - **`/research`** sends a background agent to read primary sources for a fact a decision hangs on.
 
 The limit on any one session is the **[smart zone](https://www.aihero.dev/ai-coding-dictionary/smart-zone)**: the window (~150k tokens on state-of-the-art models) within which the model still reasons sharply. A slice sized to fit it is the unit this whole flow is built around; when a session approaches the limit mid-slice, see Phase boundaries.
+
+## The plan-first route
+
+The same destination by the other road: settle the whole of a piece of work on paper, then build it. It is slower to first running code, and it is the right road in a few situations you can name:
+
+| Reach for plan-first when | Because |
+| --- | --- |
+| The decisions are one-way doors that reach across many slices: a data model everything shares, a migration, a public interface | A demo cannot cheaply undo them |
+| Other people have to agree, estimate, or sign off before building starts | They need one document to read, not a map that moves |
+| The work will be handed to someone else, or to agents running unattended | A spec and its tickets carry the work without you |
+| The effort is too foggy to name even a first slice, and too big for one session | The fog has to be pushed back before there is anything to build |
+
+In every other case stay on the main flow. When in doubt, build a slice and look at it.
+
+- **`/grill-with-docs`** → **`/to-spec`** → **`/to-tickets`** → **`/implement-spec`** (or **`/implement`** per ticket). Grill unscoped until the design tree is resolved, synthesise it into a spec, cut the spec into tracer-bullet tickets, build them. Keep the grilling, the spec and the tickets in **one unbroken context window** (don't compact or clear until after `/to-tickets`) so all three build on the same thinking.
+- **`/wayfinder`** for the huge, foggy effort. It charts a **decision map** of **decision tickets** on the issue tracker and resolves them one at a time, producing **decisions, not deliverables**, until the way is clear. It is the most cognitively demanding flow here, so save it for exactly that, never a well-scoped feature. When the map clears **it hands off, it doesn't build**: onto the story map as slices, or into `/to-spec`.
+
+### Crossing between the routes
+
+Nothing needs migrating. Both routes read and write the same `GLOSSARY.md`, ADRs, tracker config and labels, and **`MAP.md` is the hinge**: every piece of work in flight shows on it, whichever route is building it.
+
+| You are | You want | Do this |
+| --- | --- | --- |
+| On the loop, at a slice (or a patch of **Later** fog) that has to be settled whole | Plan-first, for that piece only | **`/to-spec`** naming the slice. The slice is the spec's subject, and its map entry links to the spec. For fog too thick for that, **`/wayfinder`** with the fog as its loose idea |
+| Holding a spec, a set of tickets, or a cleared decision map | The loop | **`/kickoff`** where there is no `MAP.md` yet, **`/mapping`** where there is. It derives slices from what exists, each pointing at the issues it came from. Then **`/slice`** |
+| Part-way through a spec's tickets | To finish demo by demo | Put the open tickets on the map as slices with **`/mapping`**, and take them with **`/slice`** |
+
+Two words to keep apart: wayfinder's **decision map** lives on the issue tracker and holds questions; the **story map** lives in `MAP.md` and holds slices.
 
 ## On-ramps
 
@@ -102,10 +130,10 @@ Read [PHASE-BOUNDARIES.md](PHASE-BOUNDARIES.md) for the ordered tree: the five q
 Off the main flow entirely.
 
 - **`/grill-me`**: the same relentless interview as `/grill-with-docs`, but **stateless**: it saves nothing locally and builds no `GLOSSARY.md`. Reach for it when you are **not working in a working directory** (sharpening a plan, a design, a piece of writing, anything with no repo under it). If you are in a working directory, use `/grill-with-docs` instead: it runs the same interview and leaves a paper trail, so it is strictly the better one.
-- **`/grilling`** is the interview primitive itself: rounds, the frontier, a scope it stays inside, facts are the agent's job and one-way doors are yours. `/grill-me` and `/grill-with-docs` are the two named ways in, and `/kickoff`, `/slice`, `/triage` and `/improve-codebase-architecture` all run it internally. Reach for it directly only when you want the interview with no wrapper around it.
+- **`/grilling`** is the interview primitive itself: rounds, the frontier, a scope it stays inside, facts are the agent's job and one-way doors are yours. `/grill-me` and `/grill-with-docs` are the two named ways in, and `/kickoff`, `/slice`, `/wayfinder`, `/triage` and `/improve-codebase-architecture` all run it internally. Reach for it directly only when you want the interview with no wrapper around it.
 - **`/prototype`** is a small, throwaway program that answers one design question: does this state model feel right, or what should this UI look like. Throwaway is a constraint on how the code is written, not a promise to destroy it: the answer folds into the real code, and the prototype itself is kept as a **primary source** on a `prototype/<name>` branch out of main, pointed at from the implementation issue. It's the detour `/slice` takes when a question is cheaper to build than to ask, but reach for it any time a design question is hard to settle on paper.
 - **`/research`**: delegate reading legwork to a **background agent**: it investigates a question against **primary sources**, then leaves a cited Markdown file in the repo. Keep working while it reads. The file it produces feeds a decision in `/kickoff`, `/slice` or `/grill-with-docs`: research informs the thinking rather than replacing it.
-- **`/to-questionnaire`** comes in when the thing blocking you isn't in your head or the codebase but in **someone else's**, and it writes them a questionnaire to fill in. It's the inverse of `/grill-me`: instead of interviewing you about the subject, it interviews you about the **send** (who it's going to, what you need back) and aims the questions at the gap. What comes back is material for `/grill-with-docs`, or for the slice that was waiting on it.
+- **`/to-questionnaire`** comes in when the thing blocking you isn't in your head or the codebase but in **someone else's**, and it writes them a questionnaire to fill in. It's the inverse of `/grill-me`: instead of interviewing you about the subject, it interviews you about the **send** (who it's going to, what you need back) and aims the questions at the gap. What comes back is material for `/grill-with-docs` or `/to-spec`, or for the slice that was waiting on it.
 - **`/wizard`** is for the steps only a **human** can take: provisioning infrastructure, setting up credentials or CI secrets, clicking through an unfamiliar third-party dashboard, running a one-off migration or cutover. It generates an interactive bash script that opens each URL, captures each value, and writes it into `.env` and GitHub secrets, so the procedure stops being something you re-explain to an agent every time. Model-invoked, so the agent reaches for it the moment it hits a wall only you can pass. If the agent could just do it itself, it should; this is for where a human is genuinely in the loop.
 - **`/wait-what`** is the corrective for a message that didn't land. Use it mid-conversation, inside any other skill, and the agent re-pitches what it just said with the context you were missing, in plain English, using the `GLOSSARY.md` vocabulary. It works after the fact; `/grill-with-docs` is the upfront cure, because a shared language agreed early is what stops the jargon arriving at all.
 - **`/teach`**: learn a concept over multiple sessions, using the current directory as a stateful workspace.

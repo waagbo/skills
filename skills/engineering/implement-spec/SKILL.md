@@ -1,10 +1,10 @@
 ---
 name: implement-spec
-description: "Implement a ticketed slice or spec in code: the result of /to-tickets."
+description: "Implement a ticketed spec or slice in code: the result of /to-tickets."
 disable-model-invocation: true
 ---
 
-You have been provided a spec: a slice from `MAP.md`, or an issue. It should have tickets associated with it, describing how to implement it.
+You have been provided a spec: one written by `/to-spec`, a slice from `MAP.md`, or an issue. It should have tickets associated with it, describing how to implement it.
 
 The issue tracker should have been provided to you. If not, tell the user to run `/setup-agent-skills`.
 
