@@ -12,6 +12,10 @@ What changes is the default shape of the flow. Upstream plans first: grill until
 - **The tech stack is written down.** [`TECH.md`](./skills/engineering/tech-stack/SKILL.md) holds the stack with a why per choice, technical requirements that each name the check that verifies them, and the feedback-loop commands the agent runs.
 - **The plan is drawn.** [`MAP.md`](./skills/engineering/mapping/SKILL.md) holds a story map of the slices, and every diagram is a [draw.io or Mermaid source](./skills/engineering/diagramming/SKILL.md) with a PNG render beside it, in one theme.
 
+![The commands on each route, and where the routes cross](./docs/diagrams/workflows.png)
+
+Source: [workflows.drawio](./docs/diagrams/workflows.drawio)
+
 The plan-first route is still here for the work that needs it: [`/to-spec`](./skills/engineering/to-spec/SKILL.md) and [`/wayfinder`](./skills/engineering/wayfinder/SKILL.md) ship in the same plugin, and you can cross between the two routes at any slice, because both land on the same `MAP.md`. See [Two routes, one map](#two-routes-one-map).
 
 The skills are still small, easy to adapt, and composable, and they work with any model. Sections #1 to #4 of [Why These Skills Exist](#why-these-skills-exist) are the upstream author's reasoning in his own words, and they still hold. Section #5 is what this fork adds.
@@ -226,6 +230,8 @@ The agile loop is the default, not the only road. Some work should be settled on
 | --- | --- | --- |
 | On the loop, at a slice that has to be settled whole | Plan-first, for that piece | [`/to-spec`](./skills/engineering/to-spec/SKILL.md) naming the slice, then [`/to-tickets`](./skills/engineering/to-tickets/SKILL.md) and [`/implement-spec`](./skills/engineering/implement-spec/SKILL.md). For an effort too foggy to slice, [`/wayfinder`](./skills/engineering/wayfinder/SKILL.md) |
 | Holding a spec, tickets, or a cleared wayfinder map | The loop | [`/kickoff`](./skills/engineering/kickoff/SKILL.md), or [`/mapping`](./skills/engineering/mapping/SKILL.md) where a `MAP.md` exists. It turns what you have into slices. Then [`/slice`](./skills/engineering/slice/SKILL.md) |
+
+The [diagram at the top](#a-fork-with-a-different-focus) shows both routes and the two crossings.
 
 Nothing needs migrating in either direction. Both routes use the same `GLOSSARY.md`, ADRs, tracker config and labels, and every piece of work in flight shows on `MAP.md`, whichever route is building it. [`/ask-agent`](./skills/engineering/ask-agent/SKILL.md) tells you which route fits.
 

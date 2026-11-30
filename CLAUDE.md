@@ -33,3 +33,7 @@ Every skill that dispatches a subagent says to start it with a fresh context win
 ### Triage labels
 
 Canonical names, unchanged. See `docs/agents/triage-labels.md`. Issues are judged against [`SCOPE.md`](./SCOPE.md).
+
+### Diagrams
+
+draw.io, `slate` theme, under `docs/diagrams/`, each with its PNG render. See `docs/agents/diagrams.md`.
