@@ -17,7 +17,7 @@ Every managed route installs from this repo's own marketplace, `.claude-plugin/m
 | Gemini CLI    | `gemini skills install` (copies) | No. A Gemini extension would need a flat `skills/<name>/` layout |
 | Everyone else | skills.sh                        | No. Run `npx skills update`, and re-run `add` for new skills     |
 
-The routes were verified against upstream's repo, before this fork renamed the plugin and its marketplace; none has been re-run against `waagbo/skills`. Sources (2026-10-08): Codex `core-plugins/src/manager.rs`; Copilot [cli-config-dir-reference](https://docs.github.com/en/copilot/reference/copilot-cli-reference/cli-config-dir-reference); VS Code `pluginAutoUpdate.ts`; Gemini `skillLoader.ts`.
+The routes were verified against upstream's repo, before this fork renamed the plugin and its marketplace. Two have been re-run against `waagbo/skills` since (2026-11-30, from a branch, in a clean config directory): Claude Code's `marketplace add` then `install` loads the 32 promoted skills, and Copilot CLI 1.0.117's `marketplace add` then `install` installs the plugin. The Copilot run stopped at the install: no session was started, so skill loading there is unconfirmed. Codex, VS Code, Gemini and skills.sh have not been re-run. Sources (2026-10-08): Codex `core-plugins/src/manager.rs`; Copilot [cli-config-dir-reference](https://docs.github.com/en/copilot/reference/copilot-cli-reference/cli-config-dir-reference); VS Code `pluginAutoUpdate.ts`; Gemini `skillLoader.ts`.
 
 Nobody has run Auggie, Droid, Qwen or Goose against this repo, so they stay on skills.sh until someone does.
 

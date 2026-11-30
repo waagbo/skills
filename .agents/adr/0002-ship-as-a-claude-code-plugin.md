@@ -58,4 +58,4 @@ This repo is now a detached fork of `mattpocock/skills`, published from `waagbo/
 
 What no longer applies here is everything above about `claude-plugins-official`. That listing belongs to upstream's plugin, so on Claude Code this fork goes back to the `marketplace add` then `install` path of the original decision, and `.claude-plugin/marketplace.json` is the lead route again, not a fallback. The install wording lives in [.agents/install-block.md](../install-block.md).
 
-None of the install routes has been re-run against `waagbo/skills` since the rename.
+Since the rename, the Claude Code and Copilot CLI installs have been re-run against `waagbo/skills` from a branch; the install block records what was and was not checked.
