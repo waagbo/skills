@@ -13,6 +13,7 @@ Type `/mapping`, or the [agent](https://www.aihero.dev/ai-coding-dictionary/agen
 | A new idea arrives mid-project | `mapping`: it goes on the map, as a sharp slice under **Next** or a line of fog under **Later** |
 | You want to change the build order | `mapping`: it proposes the re-order with a reason, and moves the rows once you agree |
 | A demo produced feedback | Usually nothing to type. [slice](https://aihero.dev/skills-slice) folds it back through this skill |
+| A spec, a set of tickets, or a cleared decision map describes work the map does not show | `mapping`: it derives slices from it, each pointing at where it came from |
 | There is no map yet | [kickoff](https://aihero.dev/skills-kickoff), which writes the first one |
 | You want the next slice built | [slice](https://aihero.dev/skills-slice) |
 | A slice needs breaking into tickets | [to-tickets](https://aihero.dev/skills-to-tickets), which leaves a pointer to each ticket on the slice's entry |
@@ -51,6 +52,21 @@ Two short lists sit beside the slices. **Parked** holds decisions set aside duri
 
 The map is updated in the moment, never in a batch. Feedback from running software outranks the plan it contradicts, so a demo can add a slice, re-order the rows or delete one. The order itself is your decision: the agent proposes, and the rows move when you agree.
 
+## Slices from a spec or a decision map
+
+The map is fed by the plan-first route as well as by [kickoff](https://aihero.dev/skills-kickoff). Where planning already exists, `mapping` reads it and derives slices from it:
+
+| The source | What lands on the map |
+| --- | --- |
+| A spec from [to-spec](https://aihero.dev/skills-to-spec) | Its user stories grouped into end-to-end slices, thinnest first. One slice usually takes several stories |
+| A set of tickets | The tickets grouped into slices the same way |
+| A cleared [wayfinder](https://aihero.dev/skills-wayfinder) decision map | The route as slices, each entry pointing at the decisions that shaped it |
+| Stories nobody needs soon | A line of fog under **Later** |
+
+Each slice's name is wrapped in a link to the spec or tickets it came from, and the source is left untouched. The spec stays the agreed whole. The map is the order it gets built in.
+
+The pointer runs the other way too. When `/to-spec` writes a spec for a slice already on the map, that slice's name becomes a link to the spec.
+
 ## Common questions
 
 **Does `MAP.md` replace my issue tracker?**
@@ -65,7 +81,10 @@ No. The map owns each slice's identity and its place in the order, and the track
 - The story map picture and the lists beneath it show the same slices in the same states.
 - The map changes in the same session as the work: a slice moves to **Done** when it ships, not in a tidy-up afterwards.
 - A change of order arrives as a proposal with a reason, and waits for your yes.
+- A slice that came from a spec or from tickets has a name you can click through to them, and the spec itself has not been edited.
 
 ## Where it fits
 
-`mapping` is a **model-invoked reference** that runs underneath the main loop more often than it runs on its own. [kickoff](https://aihero.dev/skills-kickoff) uses it to write the first map, and every [slice](https://aihero.dev/skills-slice) reads the map at the start and folds feedback back into it at the end. Its siblings are the other files of record: [tech-stack](https://aihero.dev/skills-tech-stack) keeps `TECH.md` (a requirement with no check yet becomes a slice here), and [domain-modeling](https://aihero.dev/skills-domain-modeling) keeps the glossary the slices are named from. [diagramming](https://aihero.dev/skills-diagramming) draws the story map, while this skill owns its layout. When you're unsure which skill fits, [ask-agent](https://aihero.dev/skills-ask-agent) routes you.
+`mapping` is a **model-invoked reference** that runs underneath the main loop more often than it runs on its own. [kickoff](https://aihero.dev/skills-kickoff) uses it to write the first map, and every [slice](https://aihero.dev/skills-slice) reads the map at the start and folds feedback back into it at the end. Its siblings are the other files of record: [tech-stack](https://aihero.dev/skills-tech-stack) keeps `TECH.md` (a requirement with no check yet becomes a slice here), and [domain-modeling](https://aihero.dev/skills-domain-modeling) keeps the glossary the slices are named from. [diagramming](https://aihero.dev/skills-diagramming) draws the story map, while this skill owns its layout.
+
+`MAP.md` is also the hinge between the loop and the **plan-first route**. A spec from [to-spec](https://aihero.dev/skills-to-spec) or a cleared decision map from [wayfinder](https://aihero.dev/skills-wayfinder) lands here as slices, so every piece of work in flight shows on one map, whichever route is building it. The story map is not the decision map: wayfinder's decision map lives on the issue tracker and holds questions, and this one holds slices. When you're unsure which skill fits, [ask-agent](https://aihero.dev/skills-ask-agent) routes you.

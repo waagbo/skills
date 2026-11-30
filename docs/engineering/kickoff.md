@@ -14,6 +14,8 @@ Reach for it once per project, or once per large effort inside an existing one:
 | --- | --- |
 | An empty repo and an idea | `/kickoff` |
 | An existing codebase and a large new effort | `/kickoff`. It reads the repo first, so the stack and the feedback loops are written down as facts, not asked as questions |
+| A spec, a set of tickets, or a cleared [wayfinder](https://aihero.dev/skills-wayfinder) decision map already describes the work, and there is no `MAP.md` | `/kickoff`. It derives the slices from that plan and does not redo it |
+| An effort too foggy to name a first slice, or whose decisions are too hard to reverse to start building | [wayfinder](https://aihero.dev/skills-wayfinder), the plan-first route |
 | A `MAP.md` already exists and you want the next piece built | [slice](https://aihero.dev/skills-slice) |
 | One change you can settle in one sitting, and no map is wanted | [grill-with-docs](https://aihero.dev/skills-grill-with-docs), then [implement](https://aihero.dev/skills-implement) |
 | The idea is not software, or there is no repo | [grill-me](https://aihero.dev/skills-grill-me) |
@@ -46,6 +48,16 @@ The same economy applies to the questions. Choices that are hard to walk back (t
 
 When the questions threaten to outrun the session, whatever is still open is parked in `MAP.md` and the build starts with what is known.
 
+Planning that already exists is treated as a fact, the same way existing code is. Before it asks anything, `kickoff` reads whichever of these the repo has:
+
+| What exists | What `kickoff` does with it |
+| --- | --- |
+| A spec | Derives the destination, the backbone and the slices from it |
+| A set of tickets | Groups them into slices |
+| A cleared wayfinder decision map on the issue tracker | Turns the route it found into slices |
+
+Each slice points at the issues it came from, and the source is left as it is. The questions that remain only confirm the order and fill what the plan left open.
+
 ## The walking skeleton
 
 The **walking skeleton** is the first row of the story map: the thinnest slice that touches every layer. It does almost nothing a user wants. "Add a recipe by title and see it in a list, deployed to the preview environment" is a typical one. Its job is to prove the stack holds together end to end, and to make the feedback loops real. Each command (install, typecheck, test, run, deploy) is written into `TECH.md` the first time it works, so later sessions run the loops and never have to rediscover them.
@@ -56,8 +68,14 @@ The session ends with the skeleton marked **Done** on the map, the story map red
 
 ## Common questions
 
-**Where did `/wayfinder` go?**
-It was removed in v2.0.0, and `kickoff` replaces it with a different bet. Wayfinder planned across many sessions and built nothing: it resolved decisions until the route was clear. `kickoff` plans for one session and ends at running code. The decisions wayfinder would have resolved up front are now taken slice by slice, each one when a [slice](https://aihero.dev/skills-slice) forces it. The long-lived plan is `MAP.md`, a file in the repo that [mapping](https://aihero.dev/skills-mapping) keeps current, where wayfinder's map was a set of issues on the tracker.
+**Should I use this or `/wayfinder`?**
+`/wayfinder` is still there, and the two make opposite bets. `kickoff` plans for one session and ends at running code: decisions are taken slice by slice, each one when a [slice](https://aihero.dev/skills-slice) forces it, and a wrong one costs a slice. [wayfinder](https://aihero.dev/skills-wayfinder) plans across many sessions and builds nothing: it resolves decisions on the issue tracker until the route is clear. Choose by what a wrong decision would cost:
+
+- **You can name a first slice, and a demo could cheaply undo a mistake.** `kickoff`. This is the default.
+- **The decisions are one-way doors that reach across many slices** (a data model everything shares, a migration, a public interface), or several people have to resolve them together. `wayfinder`.
+- **The effort is too foggy to name even a first slice.** `wayfinder`, until the fog is pushed back.
+
+When in doubt, build a slice and look at it. Choosing wayfinder first does not lock you in. A cleared decision map hands off onto the story map as slices, or `kickoff` reads it as a source.
 
 **Can I run it on a project that already exists?**
 Yes. It explores the repo before it asks anything, so the stack, the feedback loops and most of the backbone arrive as facts it derived. What is left to ask is what the code cannot say: where the effort is going, what order to build in, and which doors are still open. The skeleton step shrinks to running each feedback loop once.
@@ -79,4 +97,6 @@ Yes. It explores the repo before it asks anything, so the stack, the feedback lo
 setup-agent-skills → kickoff → slice (repeat) → retro
 ```
 
-Downstream is [slice](https://aihero.dev/skills-slice), which takes the top of **Next** and builds it, one slice per run. Underneath, `kickoff` drives the skills that own each artifact: [grilling](https://aihero.dev/skills-grilling) for the questions, [mapping](https://aihero.dev/skills-mapping) for `MAP.md`, [tech-stack](https://aihero.dev/skills-tech-stack) for `TECH.md`, and [diagramming](https://aihero.dev/skills-diagramming) for the pictures. When you're unsure which skill or flow fits, [ask-agent](https://aihero.dev/skills-ask-agent) routes you.
+Downstream is [slice](https://aihero.dev/skills-slice), which takes the top of **Next** and builds it, one slice per run. Underneath, `kickoff` drives the skills that own each artifact: [grilling](https://aihero.dev/skills-grilling) for the questions, [mapping](https://aihero.dev/skills-mapping) for `MAP.md`, [tech-stack](https://aihero.dev/skills-tech-stack) for `TECH.md`, and [diagramming](https://aihero.dev/skills-diagramming) for the pictures.
+
+It is also where the **plan-first route** crosses onto the loop. Work that was settled on paper first, in a spec from [to-spec](https://aihero.dev/skills-to-spec) or a decision map from [wayfinder](https://aihero.dev/skills-wayfinder), needs no migrating: `kickoff` reads it and puts it on the map as slices. When you're unsure which skill or flow fits, [ask-agent](https://aihero.dev/skills-ask-agent) routes you.

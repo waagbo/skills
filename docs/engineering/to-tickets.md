@@ -1,6 +1,6 @@
 ## What it does
 
-`to-tickets` takes a slice from `MAP.md`, a plan, or the conversation you are in, and breaks it into a set of **[tickets](https://www.aihero.dev/ai-coding-dictionary/ticket)** on your issue tracker. Each ticket declares its **blocking edges**: the other tickets that have to finish before it can start.
+`to-tickets` takes a [spec](https://www.aihero.dev/ai-coding-dictionary/spec), a slice from `MAP.md`, or the conversation you are in, and breaks it into a set of **[tickets](https://www.aihero.dev/ai-coding-dictionary/ticket)** on your issue tracker. Each ticket declares its **blocking edges**: the other tickets that have to finish before it can start.
 
 Every ticket is a **tracer bullet**: a narrow but complete path through every layer of the change (schema, API, UI, tests) that you can demo on its own as soon as it lands. This is what makes the skill different from the obvious way to split work, which is to cut one layer at a time and integrate at the end. It also sizes each ticket to fit in a single fresh [context window](https://www.aihero.dev/ai-coding-dictionary/context-window), because a [session](https://www.aihero.dev/ai-coding-dictionary/session) that has never seen your plan will pick the ticket up.
 
@@ -11,12 +11,13 @@ You invoke this by typing `/to-tickets`. The [agent](https://www.aihero.dev/ai-c
 | Where you are | What to run |
 | --- | --- |
 | A slice in `MAP.md` is too big for one session, or its pieces can be built in parallel | `/to-tickets <slice name>` |
-| You have an issue (a [spec](https://www.aihero.dev/ai-coding-dictionary/spec), a large request) and the build spans several sessions | `/to-tickets #<issue>` |
+| You have a spec from [to-spec](https://aihero.dev/skills-to-spec) and the build spans several sessions | `/to-tickets`, straight after `/to-spec` in the same context window, or `/to-tickets #<spec_issue>` |
+| You have another issue (a large request, say) and the build spans several sessions | `/to-tickets #<issue>` |
 | The plan is only in the conversation, never written up | `/to-tickets` reads the thread directly, with nothing written first |
 | The whole change fits in one context window | Skip the tickets: [slice](https://aihero.dev/skills-slice) for a slice on the map, [implement](https://aihero.dev/skills-implement) for anything else |
 | Nothing is decided yet | [kickoff](https://aihero.dev/skills-kickoff) for a project or a large effort, [grill-with-docs](https://aihero.dev/skills-grill-with-docs) for one change |
 
-In the main loop this skill is the **off-ramp**. Most slices are built whole by `/slice` in one session and never become tickets.
+The skill sits on two roads. On the **plan-first route** it is the step after the spec, and every spec passes through it. In the main loop it is the **off-ramp**: most slices are built whole by `/slice` in one session and never become tickets.
 
 Tickets that `to-tickets` produced are agent-ready by construction. Don't run [triage](https://aihero.dev/skills-triage) over them. Triage is for work that arrived from someone else.
 
@@ -77,10 +78,10 @@ This is the same kind of problem, [reported in issue #513](https://github.com/ma
 They did, and that was a bug. A single shared file also caused race conditions when parallel agents wrote to it. Local mode now writes one file per ticket under `.scratch/<feature-slug>/issues/<NN>-<slug>.md`, in dependency order, matching the layout the local tracker template already described. The `NN` prefix is a real ticket ID, so `/implement 03` works instead of retyping a long title.
 
 **It kept truncating when it tried to read my spec.**
-A very large spec can outgrow what a tracker issue serves back cleanly. There is no local copy to fall back on, so the agent spends [tool calls](https://www.aihero.dev/ai-coding-dictionary/tool-call) fetching chunks again and never reaches the end. Where the plan was settled in conversation, don't [clear](https://www.aihero.dev/ai-coding-dictionary/clearing) or [compact](https://www.aihero.dev/ai-coding-dictionary/compaction) before `/to-tickets`. Run it in the same context window and the agent never has to fetch anything back. A slice does not have the problem: its entry in `MAP.md` is a few lines in a local file.
+A very large spec can outgrow what a tracker issue serves back cleanly. There is no local copy to fall back on, so the agent spends [tool calls](https://www.aihero.dev/ai-coding-dictionary/tool-call) fetching chunks again and never reaches the end. Don't [clear](https://www.aihero.dev/ai-coding-dictionary/clearing) or [compact](https://www.aihero.dev/ai-coding-dictionary/compaction) between `/to-spec` and `/to-tickets`. Run them in the same context window and the agent never has to fetch the spec back. A slice does not have the problem: its entry in `MAP.md` is a few lines in a local file.
 
-**It used to follow `/to-spec`. What feeds it now?**
-`/to-spec` was removed in v2.0.0, and nothing has to be written up before this skill runs. The usual source is now a slice in `MAP.md`, whose entry (the behaviour and a Demo line) does the job the spec issue did. A conversation or an existing issue still works as a source, exactly as before.
+**Do I need a spec before I run it?**
+No. A spec, a slice in `MAP.md` and a conversation are all sources, and the tickets come out the same shape from each. Write the spec first, with [to-spec](https://aihero.dev/skills-to-spec), when the work has to be agreed, estimated or handed over as a whole. In the loop, the slice's entry on the map (the behaviour and a Demo line) is enough to cut tickets from.
 
 **The acceptance criteria graded nothing: some passed before any work was done.**
 The template asks for criteria and says nothing about whether they can fail, so this happens. Three shapes recur: a criterion already true at the base commit, a criterion that only work in another ticket can satisfy, and one that restates the request rather than deriving from the artifact. Vertical slicing prevents most of it, because a slice that delivers new behaviour fails at the base commit by construction. The check is still worth doing by hand. For each criterion, name the observation that would show it false, and confirm it fails at the commit the implementer starts from.
@@ -100,10 +101,11 @@ The skill stops at the artifact, and there is no auto-dispatch mode. Dispatch is
 
 ## Where it fits
 
-`to-tickets` is the first step of the **off-ramp** from the main loop, for a slice too big for one session or worth several agents at once:
+`to-tickets` is a step on the **plan-first route**, and the first step of the **off-ramp** from the main loop for a slice too big for one session or worth several agents at once:
 
 ```txt
-slice (too big for one session) → to-tickets → implement or implement-spec → retro
+plan-first:  grill-with-docs → to-spec → to-tickets → implement-spec (or implement per ticket)
+off-ramp:    slice (too big for one session) → to-tickets → implement or implement-spec
 ```
 
-Upstream is [slice](https://aihero.dev/skills-slice), which sends a slice here when it will not fit one session, and [mapping](https://aihero.dev/skills-mapping), which keeps the map entry the tickets are cut from. Downstream is [implement](https://aihero.dev/skills-implement), which builds one ticket per fresh session, driving [tdd](https://aihero.dev/skills-tdd) for the tests and closing with [code-review](https://aihero.dev/skills-code-review). [implement-spec](https://aihero.dev/skills-implement-spec) is the other way down. It reads the same blocking edges as a task graph and builds every ready ticket in parallel on one integration branch. When you're unsure which skill or flow fits, [ask-agent](https://aihero.dev/skills-ask-agent) routes you.
+Upstream is one of two things. [to-spec](https://aihero.dev/skills-to-spec) hands it a settled spec to cut against, and the two belong in one context window with no clear between them. [slice](https://aihero.dev/skills-slice) sends a slice here when it will not fit one session, cut from the map entry [mapping](https://aihero.dev/skills-mapping) keeps. Downstream is [implement](https://aihero.dev/skills-implement), which builds one ticket per fresh session, driving [tdd](https://aihero.dev/skills-tdd) for the tests and closing with [code-review](https://aihero.dev/skills-code-review). [implement-spec](https://aihero.dev/skills-implement-spec) is the other way down. It reads the same blocking edges as a task graph and builds every ready ticket in parallel on one integration branch. When you're unsure which skill or flow fits, [ask-agent](https://aihero.dev/skills-ask-agent) routes you.

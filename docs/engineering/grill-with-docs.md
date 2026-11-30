@@ -14,12 +14,22 @@ Reach for it at the start of a change, in a repo, when the plan is still fuzzy a
 | --- | --- |
 | You aren't working in a working directory at all | [grill-me](https://aihero.dev/skills-grill-me) |
 | A repo, and a change you can settle in one session | `grill-with-docs` |
-| A project or a large effort (a greenfield build, a large feature) | [kickoff](https://aihero.dev/skills-kickoff) |
+| A project or a large effort (a greenfield build, a large feature) you can start building | [kickoff](https://aihero.dev/skills-kickoff) |
+| A huge, foggy effort whose decisions are too hard to reverse to start building | [wayfinder](https://aihero.dev/skills-wayfinder) |
 | A slice already on the map in `MAP.md` | [slice](https://aihero.dev/skills-slice), which asks only what that slice forces and then builds it |
 | A repo with no domain docs at all, and no particular feature in mind | `grill-with-docs`, aimed at the repo rather than a change |
 | A decision blocked on knowledge in someone else's head | [to-questionnaire](https://aihero.dev/skills-to-questionnaire) |
 
 The split with `kickoff` comes down to size. `/grill-with-docs` settles one change in one session, as thoroughly as the change needs. `/kickoff` starts something too big for that: it maps the effort into slices, and each slice gets a smaller interview of its own when it is built.
+
+How far you let the interview run decides what it is for:
+
+| How you run it | What it is | What comes next |
+| --- | --- | --- |
+| Scoped to the idea in hand | The open-ended interview: for an idea that needs more thought than one slice's worth of questions before it earns a place on the map | A slice on `MAP.md`, built with [slice](https://aihero.dev/skills-slice), or [implement](https://aihero.dev/skills-implement) for something small |
+| Unscoped, until every branch of the design tree is resolved | The head of the **plan-first route**: the whole of a piece of work settled before any of it is built | [to-spec](https://aihero.dev/skills-to-spec), then [to-tickets](https://aihero.dev/skills-to-tickets), in the same conversation |
+
+Plan-first is opt-in. It earns its slower start when the decisions are one-way doors that reach across many slices, when other people have to agree or estimate before building starts, or when the work will be handed over. Otherwise scope the interview and build.
 
 ## Prerequisites
 
@@ -44,7 +54,7 @@ The glossary is the main output. This skill builds domain language: the project'
 ## Common questions
 
 **Should I use this or `/wayfinder`?**
-`/wayfinder` was removed in v2.0.0, so the question is now this skill or [kickoff](https://aihero.dev/skills-kickoff). Scope still decides it. Use this for anything you can settle in one session. Use `kickoff` to start a project or a large effort: it maps the work into slices in `MAP.md` and builds the first one in the same session. Reaching for `kickoff` on one well-scoped change is the mistake to avoid, as it was with wayfinder. It does not replace this skill either. It runs the same interview, kept short on purpose, and leaves the detail to each [slice](https://aihero.dev/skills-slice).
+Scope decides it. Use this for anything you can settle in one session. Use [wayfinder](https://aihero.dev/skills-wayfinder) when the effort is too big to hold in one and the route is unclear, and it charts the work as a decision map of decision [tickets](https://www.aihero.dev/ai-coding-dictionary/ticket) first. Wayfinder is slower and denser, and reaching for it on a well-scoped feature is the common mistake. It does not replace this skill, and it runs a grilling session for each ticket that suits one. There is now a third answer. A big effort you can start building and steer by demo belongs to [kickoff](https://aihero.dev/skills-kickoff), which maps it into slices and builds the first one in the same session.
 
 **It ran, but no `GLOSSARY.md` and no ADRs appeared.**
 There are two known causes. The first is that nothing qualified. ADRs need all three gates, and a session about a change with no new vocabulary has nothing to write. The second is a real bug. When the skill runs inside another orchestration layer (a spec-driven-development wrapper, a multi-agent framework, a rule that invokes it as a step in someone else's pipeline), users report that the file-writing half silently does not happen, while the interview still runs. The bug is filed and unfixed. If you are in that setup, check the working directory before you trust the session's output.
@@ -53,19 +63,18 @@ There are two known causes. The first is that nothing qualified. ADRs need all t
 That is the skill failing to load its two dependencies. Because `SKILL.md` is a one-line delegation, an agent that does not pick up [grilling](https://aihero.dev/skills-grilling) and [domain-modeling](https://aihero.dev/skills-domain-modeling) guesses at what grilling means, and you get every question at once with no structure. Partial loading is more confusing. `grilling` loads, `domain-modeling` does not, and you get a good interview with no paper trail. How often it happens depends on the model and the [effort](https://www.aihero.dev/ai-coding-dictionary/effort) level, and it is the most reported problem with this skill. If you suspect it, ask the agent directly which skills it loaded.
 
 **Where did all my other decisions go?**
-Into the conversation only. This is the most serious open complaint about the skill. The glossary is not a spec, most answers do not earn an ADR, and no record links each resolved answer to a [ticket](https://www.aihero.dev/ai-coding-dictionary/ticket) and a test. Later steps soften precise answers (ordering guarantees, negative requirements, numeric defaults) into weaker prose, and the result can look complete while missing the thing you decided. For now, keep the session and build from it without clearing. Then re-read whatever the next step wrote (the tickets, or the slice's entry in `MAP.md`) against your own answers rather than assuming it captured them.
+Into the conversation only. This is the most serious open complaint about the skill. The glossary is not a spec, most answers do not earn an ADR, and no record links each resolved answer to a spec, a ticket and a test. Later steps soften precise answers (ordering guarantees, negative requirements, numeric defaults) into weaker prose, and the result can look complete while missing the thing you decided. For now, keep the session and feed it straight to the next step without clearing: [to-spec](https://aihero.dev/skills-to-spec) is the one that writes the decisions down as a whole. Then re-read whatever that step wrote (the spec, the tickets, or the slice's entry in `MAP.md`) against your own answers rather than assuming it captured them.
 
 **Can I point it at an existing repo that has no docs at all?**
 Yes. This is the right skill for a codebase with no ADRs, no domain language and no design principles: invoke it and say "help me document my repo". Users often pair it with [improve-codebase-architecture](https://aihero.dev/skills-improve-codebase-architecture) for building or repairing a `GLOSSARY.md`. Expect to steer it. It reads code and asks you about what it finds, and you decide which of the words already in the codebase are the right ones.
 
 **What should I do when the session ends?**
-The skill's closing message is often open-ended, which is a known problem. Stay in the same conversation, and pick by the size of what you settled:
+The skill's closing message is often open-ended, which is a known problem. Stay in the same conversation, and pick by what you settled:
 
 - **Small enough to build now.** Go straight to [implement](https://aihero.dev/skills-implement).
-- **Bigger than one session.** Run [to-tickets](https://aihero.dev/skills-to-tickets), which reads the conversation directly.
-- **The repo has a `MAP.md`.** Ask for the outcome to be put on the map as one or more slices ([mapping](https://aihero.dev/skills-mapping) does this), then build them with [slice](https://aihero.dev/skills-slice).
-
-The answer used to be `/to-spec`, which was removed in v2.0.0. No spec is written between the interview and the build any more.
+- **It has to be agreed, estimated or handed over as a whole.** Run [to-spec](https://aihero.dev/skills-to-spec), then [to-tickets](https://aihero.dev/skills-to-tickets). This is the plan-first route.
+- **Bigger than one session, and nobody needs a document.** Run [to-tickets](https://aihero.dev/skills-to-tickets), which reads the conversation directly.
+- **The repo has a `MAP.md`, and the work can be steered by demo.** Ask for the outcome to be put on the map as one or more slices ([mapping](https://aihero.dev/skills-mapping) does this), then build them with [slice](https://aihero.dev/skills-slice).
 
 **Why is it called that?**
 Nobody is happy with the name. There is an open suggestion to rename it `grill-domain-model`, which describes the behaviour more accurately. Nothing has moved on it. If a rename ever lands, the docs page moves with it and the URL changes.
@@ -80,10 +89,15 @@ Nobody is happy with the name. There is an open suggestion to rename it `grill-d
 
 ## Where it fits
 
-`grill-with-docs` is a **reach-for-it-anytime standalone**: the full-length version of an interview that the main loop runs in small, scoped pieces.
+`grill-with-docs` has two roles, and how far you let it run picks between them.
+
+Run unscoped, it is the head of the **plan-first route**, the opt-in road beside the default loop:
 
 ```txt
-setup-agent-skills → kickoff → slice (repeat) → retro
+plan-first:  grill-with-docs → to-spec → to-tickets → implement-spec (or implement per ticket)
+the loop:    kickoff → slice (repeat) → retro
 ```
 
-[kickoff](https://aihero.dev/skills-kickoff) and [slice](https://aihero.dev/skills-slice) call the same two skills this one does, scoped to a destination or to one slice. Reach for `grill-with-docs` itself when a change or a decision deserves the whole tree: a change in a repo with no map, a decision that cuts across several slices, or a repo that needs its vocabulary written down. Its close neighbours are [grill-me](https://aihero.dev/skills-grill-me), the same interview with no repo and no files, and [domain-modeling](https://aihero.dev/skills-domain-modeling), the glossary-and-ADR discipline it drives; both use the [grilling](https://aihero.dev/skills-grilling) primitive for the interview. When you're unsure which skill or flow fits, [ask-agent](https://aihero.dev/skills-ask-agent) routes you.
+It produces the shared understanding and settled vocabulary that [to-spec](https://aihero.dev/skills-to-spec) then synthesises without interviewing you again. Keep the interview, the spec and the tickets in one unbroken context window.
+
+Scoped to one idea, it is the **open-ended interview** beside the loop. [kickoff](https://aihero.dev/skills-kickoff) and [slice](https://aihero.dev/skills-slice) call the same two skills this one does, held to a destination or to one slice. Reach for `grill-with-docs` itself when an idea needs more thought than that before it earns a place on the map, when a change lives in a repo with no map, or when a repo needs its vocabulary written down. A slice whose questions will not stay inside it is sent here too, on its way to a spec. Its close neighbours are [grill-me](https://aihero.dev/skills-grill-me), the same interview with no repo and no files, and [domain-modeling](https://aihero.dev/skills-domain-modeling), the glossary-and-ADR discipline it drives; both use the [grilling](https://aihero.dev/skills-grilling) primitive for the interview. When you're unsure which skill or flow fits, [ask-agent](https://aihero.dev/skills-ask-agent) routes you.

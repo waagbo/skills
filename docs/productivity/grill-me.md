@@ -61,8 +61,8 @@ When grilling, ask one question at a time.
 **What if I genuinely don't know the answer?**
 Say so. "I don't know" is a real answer, and a question you can't answer is usually a sign to prototype rather than to guess.
 
-**Do I start a fresh session before planning the build?**
-No. The value of the session is the [context](https://www.aihero.dev/ai-coding-dictionary/context) you just built. Carry the same conversation straight into the next step: [kickoff](https://aihero.dev/skills-kickoff) for a whole project, [to-tickets](https://aihero.dev/skills-to-tickets) for one change that spans sessions, [implement](https://aihero.dev/skills-implement) for one small enough to build now. This question used to be about `/to-spec`, which was removed in v2.0.0. There is no spec to write first any more.
+**Do I start a fresh session before writing the spec?**
+No. The value of the session is the [context](https://www.aihero.dev/ai-coding-dictionary/context) you just built. Hand the same conversation straight to [to-spec](https://aihero.dev/skills-to-spec). The same holds when no spec is needed: [kickoff](https://aihero.dev/skills-kickoff) for a project you can start building, [to-tickets](https://aihero.dev/skills-to-tickets) for one change that spans sessions, and [implement](https://aihero.dev/skills-implement) for one small enough to build now all work best from the conversation that did the thinking.
 
 **Does the model matter?**
 More than for most skills. Grilling depends on the [model](https://www.aihero.dev/ai-coding-dictionary/model)'s own knowledge of how systems break, so use your best one. Implementation mostly follows context, so a cheaper model is fine there.
@@ -73,4 +73,4 @@ More than for most skills. Grilling depends on the [model](https://www.aihero.de
 
 Portability is the only difference from [grill-with-docs](https://aihero.dev/skills-grill-with-docs). That skill runs the same interview, but reads a codebase to align against and records what it learns as `GLOSSARY.md` and ADRs. Both use the [grilling](https://aihero.dev/skills-grilling) skill underneath. `grill-me` is the user-invoked entry point that keeps no state.
 
-If what you grilled does turn out to be software, you can carry the same conversation into the build flow, starting at [kickoff](https://aihero.dev/skills-kickoff) for a project (an option, not the point of the skill). When you're unsure which flow fits, [ask-agent](https://aihero.dev/skills-ask-agent) routes you.
+If what you grilled does turn out to be software, you can carry the same conversation into the build flow: [kickoff](https://aihero.dev/skills-kickoff) to start building a project, or [to-spec](https://aihero.dev/skills-to-spec) when the work has to be agreed on paper first (an option, not the point of the skill). When you're unsure which flow fits, [ask-agent](https://aihero.dev/skills-ask-agent) routes you.

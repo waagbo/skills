@@ -1,6 +1,6 @@
 ## What it does
 
-`implement-spec` takes a [spec](https://www.aihero.dev/ai-coding-dictionary/spec) and its [tickets](https://www.aihero.dev/ai-coding-dictionary/ticket) and lands the whole thing in one run. The spec is whatever [to-tickets](https://aihero.dev/skills-to-tickets) cut the tickets from: a slice in `MAP.md`, or an issue. The orchestrating [agent](https://www.aihero.dev/ai-coding-dictionary/agent) hands each ticket to an implementer [subagent](https://www.aihero.dev/ai-coding-dictionary/subagent) working in its own git worktree, merges each finished branch into a single **integration branch**, runs [code-review](https://aihero.dev/skills-code-review) over the result, and resolves the tickets.
+`implement-spec` takes a [spec](https://www.aihero.dev/ai-coding-dictionary/spec) and its [tickets](https://www.aihero.dev/ai-coding-dictionary/ticket) and lands the whole thing in one run. The spec is whatever [to-tickets](https://aihero.dev/skills-to-tickets) cut the tickets from: a spec written by [to-spec](https://aihero.dev/skills-to-spec), a slice in `MAP.md`, or an issue. The orchestrating [agent](https://www.aihero.dev/ai-coding-dictionary/agent) hands each ticket to an implementer [subagent](https://www.aihero.dev/ai-coding-dictionary/subagent) working in its own git worktree, merges each finished branch into a single **integration branch**, runs [code-review](https://aihero.dev/skills-code-review) over the result, and resolves the tickets.
 
 It reads the tickets as a **task graph**, not a list. Blocking edges decide what can start, so at any moment there is a **frontier** of tickets whose blockers have all landed, and every ticket on the frontier runs at once. That is the difference from working the tickets one by one. The graph's shape sets the pace, not the tickets' order on the tracker.
 
@@ -10,9 +10,9 @@ You invoke this by typing `/implement-spec`, and the agent won't reach for it on
 
 | Your situation | Reach for |
 | --- | --- |
-| A slice or an issue, split into tickets with blocking edges, that you want landed in one run | `/implement-spec` |
+| A spec, a slice or an issue, split into tickets with blocking edges, that you want landed in one run | `/implement-spec` |
 | One ticket at a time, in your own [context window](https://www.aihero.dev/ai-coding-dictionary/context-window), [clearing](https://www.aihero.dev/ai-coding-dictionary/clearing) between tickets | [implement](https://aihero.dev/skills-implement) |
-| A slice or an issue that isn't split into tickets yet | [to-tickets](https://aihero.dev/skills-to-tickets) first |
+| A spec, a slice or an issue that isn't split into tickets yet | [to-tickets](https://aihero.dev/skills-to-tickets) first |
 | A slice that fits one session | [slice](https://aihero.dev/skills-slice), which builds it whole and demos it |
 | A small piece of work with no real graph to it | [implement](https://aihero.dev/skills-implement) directly |
 
@@ -78,10 +78,13 @@ A worktree holds only what git tracks. Tests that read gitignored fixtures, loca
 
 ## Where it fits
 
-`implement-spec` is the build step of the off-ramp from the main loop, as the parallel alternative to running [implement](https://aihero.dev/skills-implement) once per ticket. A slice that fits one session is built by [slice](https://aihero.dev/skills-slice) and never comes here. One that is too big, or worth several agents at once, does:
+`implement-spec` is the build step wherever tickets exist, as the parallel alternative to running [implement](https://aihero.dev/skills-implement) once per ticket. Tickets reach it by two roads:
 
 ```txt
-slice (too big, or worth parallel agents) → to-tickets → implement-spec → retro
+plan-first:  grill-with-docs → to-spec → to-tickets → implement-spec → retro
+off-ramp:    slice (too big, or worth parallel agents) → to-tickets → implement-spec → retro
 ```
+
+On the **plan-first route**, every spec ends here or at `implement`. In the main loop it is the off-ramp: a slice that fits one session is built by [slice](https://aihero.dev/skills-slice) and never comes here. A spec whose tickets are part-built can also cross back to the loop, with the open tickets put on the map as slices and finished demo by demo.
 
 Its neighbours are [to-tickets](https://aihero.dev/skills-to-tickets), which declares the blocking edges it reads as a task graph, and [code-review](https://aihero.dev/skills-code-review), which it runs over the integration branch before closing out. [ask-agent](https://aihero.dev/skills-ask-agent) is the router over the whole set when you are not sure which flow you are in.
