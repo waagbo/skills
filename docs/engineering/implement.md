@@ -1,6 +1,6 @@
 ## What it does
 
-`implement` builds work that has already been decided. You point it at a [ticket](https://www.aihero.dev/ai-coding-dictionary/ticket), a [spec](https://www.aihero.dev/ai-coding-dictionary/spec), or the plan you just agreed in the conversation, and it writes the code, drives [tdd](https://aihero.dev/skills-tdd) at the seams, typechecks as it goes, runs [code-review](https://aihero.dev/skills-code-review) at the end, and commits to the current branch.
+`implement` builds work that has already been decided. You point it at a [ticket](https://www.aihero.dev/ai-coding-dictionary/ticket), a slice from `MAP.md`, an issue, or the plan you just agreed in the conversation, and it writes the code, drives [tdd](https://aihero.dev/skills-tdd) at the seams, typechecks as it goes, runs [code-review](https://aihero.dev/skills-code-review) at the end, and commits to the current branch.
 
 It never reopens the plan. There is no interview, no clarifying round, no proposal of a different approach. Whatever was settled upstream is the input, and the skill's whole job is to turn that into a commit. That is what separates it from typing "build this" at a fresh [agent](https://www.aihero.dev/ai-coding-dictionary/agent), which often redesigns the work while it builds it.
 
@@ -13,26 +13,27 @@ Where the work currently lives decides whether this is the right skill:
 | The work is… | Reach for |
 | --- | --- |
 | A ticket on the tracker | `/implement #42`, one ticket per [session](https://www.aihero.dev/ai-coding-dictionary/session), [clearing](https://www.aihero.dev/ai-coding-dictionary/clearing) context between tickets |
-| A spec, not yet split up, and the build spans sessions | [to-tickets](https://aihero.dev/skills-to-tickets) first, then `/implement` per ticket |
-| A spec, and the build is small | `/implement` directly against the spec |
+| A slice in `MAP.md` | [slice](https://aihero.dev/skills-slice), which sharpens, builds, demos and updates the map in one run. `/implement <slice name>` only when you want the build alone, with no questions and no demo |
+| A slice or an issue too big for one session | [to-tickets](https://aihero.dev/skills-to-tickets) first, then `/implement` per ticket |
+| An issue (a [spec](https://www.aihero.dev/ai-coding-dictionary/spec), a triaged request), and the build is small | `/implement` directly against the issue |
 | Only in the conversation you just had, and it's still small | `/implement` right there, in the same window |
 | Not written down anywhere yet | [grill-with-docs](https://aihero.dev/skills-grill-with-docs), or [grill-me](https://aihero.dev/skills-grill-me) if there's no codebase |
 | One concrete behaviour you want test-first, with no spec | [tdd](https://aihero.dev/skills-tdd) directly |
 | Already built, and you want it checked | [code-review](https://aihero.dev/skills-code-review) directly |
 
-The same-session case is worth naming because the skill's own first line doesn't cover it. `SKILL.md` says "the spec or tickets", which pushes the [model](https://www.aihero.dev/ai-coding-dictionary/model) to look for a file that doesn't exist. If the plan lives only in the thread, say so when you invoke it.
+The same-session case is worth naming because the skill's own first line doesn't cover it. That line names a slice, an issue or tickets, which pushes the [model](https://www.aihero.dev/ai-coding-dictionary/model) to look for a written source that doesn't exist. If the plan lives only in the thread, say so when you invoke it.
 
 ## Prerequisites
 
 `implement` commits to the branch you are on. It does not create one, and it does not ask. Check you are on the branch you want the work on before you start.
 
-If the tickets came from [to-tickets](https://aihero.dev/skills-to-tickets), [setup-agent-skills](https://aihero.dev/skills-setup-agent-skills) configured the tracker they live on. `code-review` reads the same configuration to find the originating spec at close-out.
+If the tickets came from [to-tickets](https://aihero.dev/skills-to-tickets), [setup-agent-skills](https://aihero.dev/skills-setup-agent-skills) configured the tracker they live on. `code-review` reads the same configuration to find the originating issue at close-out. When the work is a slice, the slice's entry in `MAP.md` is the spec it reviews against.
 
 ## What one run does
 
 A run has five steps, in order:
 
-1. Read the ticket or spec and work out the seams.
+1. Read the ticket, slice or issue and work out the seams.
 2. Drive [tdd](https://aihero.dev/skills-tdd) at the pre-agreed seams, one red-green slice at a time.
 3. Typecheck often, run single test files as it goes.
 4. Run the full test suite once, at the end.
@@ -44,7 +45,7 @@ One run covers one ticket. The tickets [to-tickets](https://aihero.dev/skills-to
 
 The skill's central idea is the **seam**, the public boundary you observe behaviour at without reaching inside. Tests live at seams. When the seam is agreed before any code exists, the tests last, and you can rewrite the implementation underneath without changing them.
 
-The "pre-agreed" part matters, and it is also the skill's weakest point. Nothing inside `implement` agrees the seams. `tdd` is the skill that asks, and it refuses to write a test at an unconfirmed seam. So in practice the agreement happens either upstream in the spec, or in the first exchange of the run. If it happens nowhere, the run becomes "just write the code" and nothing warns you. Naming the seams in the spec is what stops that.
+The "pre-agreed" part matters, and it is also the skill's weakest point. Nothing inside `implement` agrees the seams. `tdd` is the skill that asks, and it refuses to write a test at an unconfirmed seam. So in practice the agreement happens either upstream, in the ticket or the issue, or in the first exchange of the run. If it happens nowhere, the run becomes "just write the code" and nothing warns you. Naming the seams in the ticket is what stops that. It is also one reason to build a map slice with [slice](https://aihero.dev/skills-slice) and not with this skill: `slice` agrees the seams with you before it builds.
 
 ## Common questions
 
@@ -76,7 +77,7 @@ The agent resolved `#2` against another numbered list in context, such as a todo
 
 ## It's working if
 
-- The session opens by reading the ticket or spec and restating what it will build, rather than asking you what to build.
+- The session opens by reading the ticket, slice or issue and restating what it will build, rather than asking you what to build.
 - You can see an actual `tdd` Skill tool call in the trace, not just tests appearing in the diff.
 - Typechecks and single test files run repeatedly during the run, and the full suite runs once near the end.
 - The run reaches a commit on your current branch without you prompting it to carry on.
@@ -84,14 +85,16 @@ The agent resolved `#2` against another numbered list in context, such as a todo
 
 ## Where it fits
 
-`implement` is the build step of the main chain:
+`implement` is the build step for work that reaches you as a ticket. In the main loop, [slice](https://aihero.dev/skills-slice) does its own building, so `implement` sits on the off-ramp, for a slice that was too big for one session:
 
 ```txt
-grill-with-docs → to-spec → to-tickets → implement → code-review → retro
+slice (too big for one session) → to-tickets → implement → code-review → retro
 ```
 
-Its neighbours are [to-tickets](https://aihero.dev/skills-to-tickets), which produces the tickets it consumes and declares the blocking edges that decide their order; [tdd](https://aihero.dev/skills-tdd), which it drives internally at each seam; and [code-review](https://aihero.dev/skills-code-review), which it runs before committing. It sits downstream of the planning skills and trusts them. It does not re-validate the shape of what it was handed, so a badly-structured map or a horizontally-layered ticket gets built as written.
+It is also where the other on-ramps land: an agent-ready issue from [triage](https://aihero.dev/skills-triage), or a small plan settled in conversation.
 
-That trust is why [wayfinder](https://aihero.dev/skills-wayfinder) merges onto the chain at [to-spec](https://aihero.dev/skills-to-spec) rather than looping its map straight into `implement`. Go straight to `implement` from a map only when the effort turned out small.
+Its neighbours are [to-tickets](https://aihero.dev/skills-to-tickets), which produces the tickets it consumes and declares the blocking edges that decide their order; [tdd](https://aihero.dev/skills-tdd), which it drives internally at each seam; and [code-review](https://aihero.dev/skills-code-review), which it runs before committing. It sits downstream of the planning skills and trusts them. It does not re-validate the shape of what it was handed, so a vague slice or a horizontally-layered ticket gets built as written.
+
+That trust is why the questions belong upstream. `slice` sharpens a slice and shows you a picture before it builds; `implement`, handed the same slice, builds exactly what the map says.
 
 [ask-agent](https://aihero.dev/skills-ask-agent) is the router over the whole set when you are not sure which flow you are in.

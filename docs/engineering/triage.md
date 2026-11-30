@@ -14,8 +14,8 @@ You invoke this by typing `/triage` and then describing what you want in plain l
 | --- | --- |
 | A tracker full of raw reports from other people | `/triage` |
 | A rough idea of your own, nothing written down | [grill-with-docs](https://aihero.dev/skills-grill-with-docs) |
-| A settled conversation to turn into a [spec](https://www.aihero.dev/ai-coding-dictionary/spec) | [to-spec](https://aihero.dev/skills-to-spec) |
-| A spec to split into agent-ready tickets | [to-tickets](https://aihero.dev/skills-to-tickets) |
+| A project or a large effort of your own to plan | [kickoff](https://aihero.dev/skills-kickoff) |
+| A slice or a plan to split into agent-ready tickets | [to-tickets](https://aihero.dev/skills-to-tickets) |
 | A confirmed bug that needs a root cause, not a label | [diagnosing-bugs](https://aihero.dev/skills-diagnosing-bugs) |
 
 ## Prerequisites
@@ -68,14 +68,14 @@ Discovery shows only *external* PRs, because a collaborator's in-progress branch
 
 ## Common questions
 
-**I ran `/to-spec` and `/to-tickets`, and now those tickets are sitting there untriaged. Do I run `/triage` over them?**
-No. They are already agent-ready. `to-tickets` applies the `ready-for-agent` label when it publishes them, so an AFK runner picks them up without another pass. The user who hit this had run the spec flow and seen `needs-triage` on the output, and their AFK runner ignored everything. `triage` is the on-ramp for work that arrives from outside. The spec flow is the lane for work you start yourself. The two meet at `ready-for-agent`, not before.
+**I ran `/to-tickets`, and now those tickets are sitting there untriaged. Do I run `/triage` over them?**
+No. They are already agent-ready. `to-tickets` applies the `ready-for-agent` label when it publishes them, so an AFK runner picks them up without another pass. The user who hit this had seen `needs-triage` on the output of their own planning, and their AFK runner ignored everything. `triage` is the on-ramp for work that arrives from outside. Planning (`kickoff`, `slice`, and `to-tickets` where a slice needs splitting) is the lane for work you start yourself. The two meet at `ready-for-agent`, not before.
 
-**Is `triage` still relevant now that there's a `to-spec` → `to-tickets` → `implement` flow?**
+**Is `triage` still relevant now that the skills have a planning flow of their own?**
 Only if you have inbound work. `triage` is older than that flow and does a different job: it handles reports other people filed. If everything in your tracker came from your own planning, you will rarely use it. If you maintain anything public, or your team files bugs to you, it is where that work starts. The main use is open-source repos that take issues from external contributors.
 
 **The agent tried to apply `ready-for-agent` and `gh` said the label doesn't exist.**
-This is a known open bug ([#616](https://github.com/mattpocock/skills/issues/616)). `setup-agent-skills` writes the label vocabulary into `docs/agents/triage-labels.md`, but does not create the labels in your tracker. Create the five state labels and two category labels yourself, once, with `gh label create` or the tracker's UI, and the error stops. The issue links to a community fix branch that has not been merged.
+This was a bug ([#616](https://github.com/mattpocock/skills/issues/616)), and it is fixed. `setup-agent-skills` used to write the label vocabulary into `docs/agents/triage-labels.md` without creating the labels in your tracker. It now creates each configured label a GitHub or GitLab tracker lacks. If your repo was set up before the fix, re-run [setup-agent-skills](https://aihero.dev/skills-setup-agent-skills), or create the missing labels once with `gh label create` or the tracker's UI, and the error stops.
 
 **Five states aren't enough. What about blocked, or deferred, or implemented?**
 This is the most-filed gap on the skill. It comes in three forms:
@@ -106,4 +106,4 @@ Yes. The tracker is config, not a hard-coded assumption. People run it against L
 
 ## Where it fits
 
-`triage` is an **on-ramp**, not a step in the main chain. The main flow starts from an idea you had (grill, spec, tickets, implement, review). `triage` is the parallel lane for work that came from someone else. Both lanes end at the same place: an issue labelled `ready-for-agent` with a brief on it. [implement](https://aihero.dev/skills-implement) picks that up the same way it picks up a ticket from [to-tickets](https://aihero.dev/skills-to-tickets). When a request needs more detail before `triage` can brief it, `triage` runs [grilling](https://aihero.dev/skills-grilling) and [domain-modeling](https://aihero.dev/skills-domain-modeling) together, one round of questions at a time, so it records decisions in `GLOSSARY.md` and the ADRs as you make them. When you're not sure which lane you are in, [ask-agent](https://aihero.dev/skills-ask-agent) routes you.
+`triage` is an **on-ramp**, not a step in the main loop. The main loop starts from an idea you had (a kickoff, then slice after slice). `triage` is the parallel lane for work that came from someone else. It ends at an issue labelled `ready-for-agent` with a brief on it, which is the same shape [to-tickets](https://aihero.dev/skills-to-tickets) gives the tickets it cuts from a slice. [implement](https://aihero.dev/skills-implement) picks up either one the same way. When a request needs more detail before `triage` can brief it, `triage` runs [grilling](https://aihero.dev/skills-grilling) and [domain-modeling](https://aihero.dev/skills-domain-modeling) together, one round of questions at a time, so it records decisions in `GLOSSARY.md` and the ADRs as you make them. When you're not sure which lane you are in, [ask-agent](https://aihero.dev/skills-ask-agent) routes you.

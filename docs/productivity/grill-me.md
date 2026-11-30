@@ -14,7 +14,7 @@ Which of the three grilling skills you want depends on what is in front of you:
 
 - **Anything, anywhere.** Use `grill-me`. It needs no repo and writes no files, and the subject doesn't have to be code.
 - **A codebase to align against.** Use [grill-with-docs](https://aihero.dev/skills-grill-with-docs). It is the same interview, but [stateful](https://www.aihero.dev/ai-coding-dictionary/stateful): it reads your code and keeps what it learns in `GLOSSARY.md` and ADRs.
-- **Too big for one session.** Use [wayfinder](https://aihero.dev/skills-wayfinder). It charts the effort as a map and runs grilling sessions inside it.
+- **A whole project, or an effort too big to settle in one interview.** Use [kickoff](https://aihero.dev/skills-kickoff). It maps the effort into slices and builds the first one, and each slice after it is grilled only on what it forces.
 
 Leave [plan mode](https://www.aihero.dev/ai-coding-dictionary/agent-mode) off. Plan mode makes the agent hurry to produce a plan, when you want it to keep asking questions.
 
@@ -46,7 +46,7 @@ Sessions grow too long when you try to talk through an ungrillable question. The
 ## Common questions
 
 **How many questions should I expect, and how do I know when it ends?**
-Count rounds, not questions. Forty-six questions across four rounds is an ordinary session. It ends when the frontier is empty: it has visited every branch, and nothing is left as an unstated assumption.
+Count rounds, not questions. Forty-six questions across four rounds is an ordinary session. It ends when the frontier is empty: every branch has been asked, taken as a listed assumption, or parked, and nothing was settled silently.
 
 **It asked me two hundred questions. What went wrong?**
 Usually the scope was too large. Ask the agent to break the work into smaller pieces first, then grill each one. Very long sessions also drift into the **[dumb zone](https://www.aihero.dev/ai-coding-dictionary/smart-zone)**, where the [context window](https://www.aihero.dev/ai-coding-dictionary/context-window) is full enough that the questions get worse.
@@ -61,8 +61,8 @@ When grilling, ask one question at a time.
 **What if I genuinely don't know the answer?**
 Say so. "I don't know" is a real answer, and a question you can't answer is usually a sign to prototype rather than to guess.
 
-**Do I start a fresh session before writing the spec?**
-No. The value of the session is the [context](https://www.aihero.dev/ai-coding-dictionary/context) you just built. Hand the same conversation straight to [to-spec](https://aihero.dev/skills-to-spec).
+**Do I start a fresh session before planning the build?**
+No. The value of the session is the [context](https://www.aihero.dev/ai-coding-dictionary/context) you just built. Carry the same conversation straight into the next step: [kickoff](https://aihero.dev/skills-kickoff) for a whole project, [to-tickets](https://aihero.dev/skills-to-tickets) for one change that spans sessions, [implement](https://aihero.dev/skills-implement) for one small enough to build now. This question used to be about `/to-spec`, which was removed in v2.0.0. There is no spec to write first any more.
 
 **Does the model matter?**
 More than for most skills. Grilling depends on the [model](https://www.aihero.dev/ai-coding-dictionary/model)'s own knowledge of how systems break, so use your best one. Implementation mostly follows context, so a cheaper model is fine there.
@@ -73,4 +73,4 @@ More than for most skills. Grilling depends on the [model](https://www.aihero.de
 
 Portability is the only difference from [grill-with-docs](https://aihero.dev/skills-grill-with-docs). That skill runs the same interview, but reads a codebase to align against and records what it learns as `GLOSSARY.md` and ADRs. Both use the [grilling](https://aihero.dev/skills-grilling) skill underneath. `grill-me` is the user-invoked entry point that keeps no state.
 
-If what you grilled does turn out to be software, you can hand the same conversation to [to-spec](https://aihero.dev/skills-to-spec) and carry on into the build flow (an option, not the point of the skill). When you're unsure which flow fits, [ask-agent](https://aihero.dev/skills-ask-agent) routes you.
+If what you grilled does turn out to be software, you can carry the same conversation into the build flow, starting at [kickoff](https://aihero.dev/skills-kickoff) for a project (an option, not the point of the skill). When you're unsure which flow fits, [ask-agent](https://aihero.dev/skills-ask-agent) routes you.

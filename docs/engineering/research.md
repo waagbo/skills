@@ -16,7 +16,7 @@ Reach for it when the next step is *finding something out* from outside the work
 | A decision made *with* you, by interview | [grilling](https://aihero.dev/skills-grilling) |
 | A durable architecture decision, written into `GLOSSARY.md` and ADRs | [grill-with-docs](https://aihero.dev/skills-grill-with-docs) |
 | To find out whether an approach works in your codebase | [prototype](https://aihero.dev/skills-prototype) |
-| A plan too big to hold in one session | [wayfinder](https://aihero.dev/skills-wayfinder) |
+| A project or a large effort to plan | [kickoff](https://aihero.dev/skills-kickoff) |
 
 The line between `research` and `grill-with-docs` is the **shelf life of what comes back**. Research produces short-lived facts, such as what this library's auth mechanism does as of this week. An ADR records a decision you keep. If what you are producing is a decision rather than a fact, you are [grilling](https://www.aihero.dev/ai-coding-dictionary/grilling), not researching.
 
@@ -56,9 +56,9 @@ You can, and a two-line prompt saying exactly that was the practice this skill r
 
 The skill has no stopping criterion. This shows up as two complaints that look opposite but have the same cause: agents that go far too deep, and agents that cover a topic broadly but miss the one detail that mattered. One practitioner put it as "deep-research skills are a bit too deep sometimes. And telling an agent to research usually results in missing crucial details." You have to set the scope. A narrow, answerable question (one API, one behaviour, one version claim) comes back far better than "research X".
 
-**`/wayfinder` created research tickets. Do I resolve those myself?**
+**`/wayfinder` created research tickets. Where did those go?**
 
-No, it now fires them for you. In the unreleased changes since v1.1, a charting session spawns one `/research` subagent per research ticket and runs them in parallel. Each one records its findings on a throwaway `research/<name>` branch, with a [context pointer](https://www.aihero.dev/ai-coding-dictionary/context-pointer) from the ticket. Research tickets are the one exception to wayfinder's one-ticket-per-session rule, because they are [AFK](https://www.aihero.dev/ai-coding-dictionary/afk): nothing waits on you. One known problem: deleting the branch later breaks the context pointers in the tickets.
+They went with `/wayfinder`, which was removed in v2.0.0. Nothing files research as a ticket any more. The skills that replaced it dispatch `research` directly, in the background, at the moment a choice hangs on a fact (a limit, a price, a compatibility): [kickoff](https://aihero.dev/skills-kickoff) while it sets the technical baseline, [slice](https://aihero.dev/skills-slice) while it sharpens a slice, and [tech-stack](https://aihero.dev/skills-tech-stack) when a technology choice is contested. There is nothing for you to resolve. The finding comes back as the usual cited file, and the session carries on meanwhile.
 
 ## It's working if
 
@@ -70,4 +70,4 @@ No, it now fires them for you. In the unreleased changes since v1.1, a charting 
 
 ## Where it fits
 
-`research` is a reach-for-it-anytime standalone. It feeds the thinking skills and is not a step in the build chain. You take its file *into* the flow. [grilling](https://aihero.dev/skills-grilling) and [grill-with-docs](https://aihero.dev/skills-grill-with-docs) ask sharper questions when they already have the facts, and [to-spec](https://aihero.dev/skills-to-spec) can synthesise against it. [wayfinder](https://aihero.dev/skills-wayfinder) is the one skill that invokes it directly. It resolves each research ticket on its map with a `/research` subagent. For the whole map, see [ask-agent](https://aihero.dev/skills-ask-agent).
+`research` is a reach-for-it-anytime standalone. It feeds the thinking skills and is not a step in the main loop. You take its file *into* the flow. [grilling](https://aihero.dev/skills-grilling) and [grill-with-docs](https://aihero.dev/skills-grill-with-docs) ask sharper questions when they already have the facts. Three skills invoke it directly: [kickoff](https://aihero.dev/skills-kickoff), [slice](https://aihero.dev/skills-slice) and [tech-stack](https://aihero.dev/skills-tech-stack) each dispatch it in the background when a choice hangs on a fact, and carry on while it reads. For the whole map, see [ask-agent](https://aihero.dev/skills-ask-agent).

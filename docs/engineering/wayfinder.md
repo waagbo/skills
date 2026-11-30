@@ -1,3 +1,5 @@
+> **Archived.** This skill was removed from the plugin in v2.0.0 and is no longer maintained. [kickoff](https://aihero.dev/skills-kickoff) replaces it for starting a project or a large effort (one session that leaves a story map, a technical baseline and a walking skeleton), and [mapping](https://aihero.dev/skills-mapping) replaces its map with a living `MAP.md`. The page stays up for reference.
+
 ## What it does
 
 `wayfinder` takes an effort too big for one agent [session](https://www.aihero.dev/ai-coding-dictionary/session). This is an idea whose **destination** you can name but whose route you cannot yet see. Wayfinder charts it as a shared **map** of **decision tickets** on your issue tracker, then resolves the tickets one at a time until the route is clear.

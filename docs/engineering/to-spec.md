@@ -1,3 +1,5 @@
+> **Archived.** This skill was removed from the plugin in v2.0.0 and is no longer maintained. Slice entries in `MAP.md`, kept by [mapping](https://aihero.dev/skills-mapping), replace the spec, and [slice](https://aihero.dev/skills-slice) builds them one at a time. The page stays up for reference.
+
 ## What it does
 
 `to-spec` turns the conversation you have just had into a **[spec](https://www.aihero.dev/ai-coding-dictionary/spec)**, and publishes it to your issue tracker as a single issue.

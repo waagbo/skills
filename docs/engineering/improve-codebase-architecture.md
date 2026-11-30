@@ -15,14 +15,14 @@ It is not a step in the main build loop. You run it periodically to queue up mor
 | Situation | How it is used |
 | --- | --- |
 | Routine upkeep | Run it every few days, or when you have a spare moment, so the structure does not decay between features. |
-| Before a big build | Point it at the [spec](https://www.aihero.dev/ai-coding-dictionary/spec) and ask "how can we make this change easy?" This is the most effective prompt for it. |
+| Before a big build | Point it at the plan (the next slices in `MAP.md`, or a [spec](https://www.aihero.dev/ai-coding-dictionary/spec)) and ask "how can we make this change easy?" This is the most effective prompt for it. |
 | Brownfield audit | Run it on a large, unstructured or [vibe-coded](https://www.aihero.dev/ai-coding-dictionary/vibe-coding) repo to find out what shape it is in. |
 | Legacy test work | Use it to find the missing seams before you write tests against untestable code. |
 
 Where it is confusable with siblings:
 
 - To design one module you have already chosen, use [codebase-design](https://aihero.dev/skills-codebase-design). This skill finds the module to work on, and `codebase-design` is where you design it.
-- For a whole effort too big to hold in one session, use [wayfinder](https://aihero.dev/skills-wayfinder).
+- To plan a whole project or a large effort, use [kickoff](https://aihero.dev/skills-kickoff).
 - For "this specific thing is broken," use [diagnosing-bugs](https://aihero.dev/skills-diagnosing-bugs). It sends you back here when the real finding is that there is no good seam to lock the bug down.
 
 ## Prerequisites
@@ -53,7 +53,11 @@ The report ends with a **Top recommendation**, the candidate it would do first. 
 
 ## What happens after you pick one
 
-When you pick a candidate, a [grilling](https://aihero.dev/skills-grilling) session starts on it. It covers the constraints, what goes behind the seam, which tests survive, and what the deepened interface should look like. The output of that session is a decision, not a diff. From there the normal flow applies: take the decision into [to-spec](https://aihero.dev/skills-to-spec), then [to-tickets](https://aihero.dev/skills-to-tickets), then [implement](https://aihero.dev/skills-implement).
+When you pick a candidate, a [grilling](https://aihero.dev/skills-grilling) session starts on it. It covers the constraints, what goes behind the seam, which tests survive, and what the deepened interface should look like. The output of that session is a decision, not a diff. From there the normal flow applies, and the size of the refactor picks the route:
+
+- **The repo has a `MAP.md`.** The decision goes on the map as a slice ([mapping](https://aihero.dev/skills-mapping) adds it), and [slice](https://aihero.dev/skills-slice) builds it.
+- **No map, and the refactor spans sessions.** Take the conversation into [to-tickets](https://aihero.dev/skills-to-tickets), then [implement](https://aihero.dev/skills-implement) per ticket.
+- **No map, and it is small.** Go straight to [implement](https://aihero.dev/skills-implement).
 
 ## Common questions
 
@@ -67,11 +71,11 @@ The report loads Tailwind and Mermaid from CDNs, so it needs network access when
 
 **It gave me twelve candidates. Do I work through them in the same session or start a new one?**
 
-Use one candidate per session. If you work through several in one conversation, the [context window](https://www.aihero.dev/ai-coding-dictionary/context-window) fills with the report, the grilling, the domain-model edits and the code changes all at once. The report is only a temp file, so carry the candidate forward, not the file. Pick one, grill it, and take the decision into `/to-spec`. Turn the rest into [tickets](https://www.aihero.dev/ai-coding-dictionary/ticket) that you can pick up separately later. Put the chosen improvement into a spec instead of going straight to implementation. People ask this often, and the skill itself documents no workflow for it.
+Use one candidate per session. If you work through several in one conversation, the [context window](https://www.aihero.dev/ai-coding-dictionary/context-window) fills with the report, the grilling, the domain-model edits and the code changes all at once. The report is only a temp file, so carry the candidate forward, not the file. Pick one, grill it, and write the decision down as a slice on the map or as [tickets](https://www.aihero.dev/ai-coding-dictionary/ticket) before you build it, instead of going straight to implementation in the same crowded window. Record the rest the same way (a line under **Later** in `MAP.md`, or a ticket each) so you can pick them up separately later. People ask this often, and the skill itself documents no workflow for it.
 
 **How should I prompt it?**
 
-Prompt it with the next thing you are building. If a big build is coming up, point it at the spec and ask "how can we make this change easy?" A run with no prompt looks for hot spots on its own. That is fine for routine upkeep, but a direction makes the report actionable.
+Prompt it with the next thing you are building. If a big build is coming up, point it at the plan for it and ask "how can we make this change easy?" A run with no prompt looks for hot spots on its own. That is fine for routine upkeep, but a direction makes the report actionable.
 
 **Does it work on a large legacy codebase?**
 
@@ -110,4 +114,4 @@ The skill does not ship a good answer. People often ask for a `TYPESCRIPT.md` wi
 - [grilling](https://aihero.dev/skills-grilling) walks the decision tree after you choose a candidate.
 - [domain-modeling](https://aihero.dev/skills-domain-modeling) keeps `GLOSSARY.md` and the ADRs current as you make the decision.
 
-Its output is an idea, which goes back into the main build flow at [grill-with-docs](https://aihero.dev/skills-grill-with-docs) or [to-spec](https://aihero.dev/skills-to-spec). Its counterpart at the end of the main flow is [retro](https://aihero.dev/skills-retro). This skill improves the code the agent works in, and `retro` improves the environment around it (checks, standards, steering files) after a build. For which skill fits a situation, [ask-agent](https://aihero.dev/skills-ask-agent) is the router over the whole set.
+Its output is an idea, which goes back into the main loop as a slice in `MAP.md`, built with [slice](https://aihero.dev/skills-slice), or into [grill-with-docs](https://aihero.dev/skills-grill-with-docs) when it needs more thought first. Its counterpart at the end of the main flow is [retro](https://aihero.dev/skills-retro). This skill improves the code the agent works in, and `retro` improves the environment around it (checks, standards, steering files) after a build. For which skill fits a situation, [ask-agent](https://aihero.dev/skills-ask-agent) is the router over the whole set.

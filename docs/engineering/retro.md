@@ -67,13 +67,13 @@ The input is different. [improve-codebase-architecture](https://aihero.dev/skill
 
 ## Where it fits
 
-`retro` is the last step of the main chain, where you review how the chain went:
+`retro` is the last step of the main loop, where you review how the loop went:
 
 ```txt
-grill-with-docs → to-spec → to-tickets → implement → code-review → retro
+setup-agent-skills → kickoff → slice (repeat) → retro
 ```
 
-Run it after a build worth learning from, in the same session or pointed at that session's log. You can skip it after a smooth build.
+Run it after a slice or a build worth learning from, in the same session or pointed at that session's log. You can skip it after a smooth build.
 
 - [code-review](https://aihero.dev/skills-code-review) is the reviewer agent that `retro` most often tunes. New coding standards go where its Standards axis reads them.
 - [writing-for-agents](https://aihero.dev/skills-writing-for-agents) sets the writing style for every steering file and skill that `retro` proposes, and `retro` loads it before it starts.
