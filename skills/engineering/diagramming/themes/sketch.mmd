@@ -1,0 +1,66 @@
+---
+config:
+  theme: base
+  look: handDrawn
+  themeVariables:
+    fontFamily: "Segoe Print,Bradley Hand,Chalkboard SE,Comic Sans MS,Comic Neue,sans-serif"
+    fontSize: 14px
+    background: "#FFFDF7"
+    primaryColor: "#FFFFFF"
+    primaryTextColor: "#1F2937"
+    primaryBorderColor: "#334155"
+    lineColor: "#6B7280"
+    textColor: "#6B7280"
+    clusterBkg: "#FFFBEA"
+    clusterBorder: "#9CA3AF"
+    titleColor: "#9CA3AF"
+    edgeLabelBackground: "#FFFDF7"
+---
+%% Theme: sketch. Hand-drawn on paper: reads as a draft, good while the map is still fog.
+%% Canvas: #FFFDF7 (pass it to the renderer as the background colour).
+flowchart LR
+  classDef frontend fill:#D7F2F8,stroke:#334155,stroke-width:2px,color:#1F2937
+  classDef backend fill:#D9F2E3,stroke:#334155,stroke-width:2px,color:#1F2937
+  classDef database fill:#E8E1FA,stroke:#334155,stroke-width:2px,color:#1F2937
+  classDef cloud fill:#FCEFC9,stroke:#334155,stroke-width:2px,color:#1F2937
+  classDef security fill:#FBDDE3,stroke:#334155,stroke-width:2px,color:#1F2937
+  classDef messagebus fill:#FDE3CF,stroke:#334155,stroke-width:2px,color:#1F2937
+  classDef external fill:#ECEEF1,stroke:#334155,stroke-width:2px,color:#1F2937
+  classDef done fill:#D9F2E3,stroke:#334155,stroke-width:2px,color:#1F2937
+  classDef now fill:#FCEFC9,stroke:#334155,stroke-width:2px,color:#1F2937,stroke-width:4px,font-weight:bold
+  classDef next fill:#FFFFFF,stroke:#334155,stroke-width:2px,color:#1F2937
+  classDef later fill:#F3F4F6,stroke:#9CA3AF,stroke-width:2px,color:#1F2937,stroke-dasharray:6 4,color:#6B7280
+  classDef lane fill:#334155,stroke:#334155,stroke-width:2px,color:#1F2937,color:#FFFDF7,font-weight:bold
+  classDef note fill:#FFF9C4,stroke:#9CA3AF,stroke-width:2px,color:#1F2937,stroke-width:1px,color:#6B7280
+
+  subgraph components ["Component roles"]
+    direction TB
+    frontend("frontend"):::frontend
+    backend("backend"):::backend
+    database("database"):::database
+    cloud("cloud"):::cloud
+    security("security"):::security
+    messagebus("messagebus"):::messagebus
+    external("external"):::external
+  end
+  subgraph status ["Status roles"]
+    direction TB
+    done("done"):::done
+    now("now"):::now
+    next("next"):::next
+    later("later"):::later
+    lane("lane"):::lane
+    note("note"):::note
+  end
+  users("Users"):::external
+  subgraph group ["group: a boundary"]
+    api("API"):::backend
+    store("Store"):::database
+  end
+  queue("Queue"):::messagebus
+  users ==>|edge-strong| api
+  api -->|edge| store
+  store -.->|edge-async| queue
+
+  linkStyle 0 stroke:#1F2937,stroke-width:3px
+  linkStyle 2 stroke:#6B7280

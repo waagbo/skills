@@ -1,0 +1,5 @@
+interface:
+  display_name: "Slice"
+  short_description: "Build the next slice from the map, end to end"
+policy:
+  allow_implicit_invocation: false

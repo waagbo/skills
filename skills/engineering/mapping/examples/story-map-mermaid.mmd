@@ -1,0 +1,49 @@
+---
+config:
+  theme: base
+  look: classic
+  themeVariables:
+    fontFamily: "JetBrains Mono,SF Mono,Menlo,Consolas,DejaVu Sans Mono,monospace"
+    fontSize: 14px
+    background: "#F8FAFC"
+    primaryColor: "#FFFFFF"
+    primaryTextColor: "#0F172A"
+    primaryBorderColor: "#64748B"
+    lineColor: "#94A3B8"
+    textColor: "#5B6474"
+    clusterBkg: "#FFFBF0"
+    clusterBorder: "#D97706"
+    titleColor: "#D97706"
+    edgeLabelBackground: "#F8FAFC"
+---
+%% Recipe Box: story map. Activities run left to right; each row is a slice, built top to bottom.
+block-beta
+  columns 5
+  classDef frontend fill:#DFF7FB,stroke:#0891B2,stroke-width:2px,color:#0F172A
+  classDef backend fill:#DDF6EC,stroke:#059669,stroke-width:2px,color:#0F172A
+  classDef database fill:#EEE8FE,stroke:#7C3AED,stroke-width:2px,color:#0F172A
+  classDef cloud fill:#FEF3D7,stroke:#D97706,stroke-width:2px,color:#0F172A
+  classDef security fill:#FEE9ED,stroke:#E11D48,stroke-width:2px,color:#0F172A
+  classDef messagebus fill:#FFEEE0,stroke:#EA580C,stroke-width:2px,color:#0F172A
+  classDef external fill:#EBEEF3,stroke:#64748B,stroke-width:2px,color:#0F172A
+  classDef done fill:#DDF6EC,stroke:#059669,stroke-width:2px,color:#0F172A
+  classDef now fill:#DFF7FB,stroke:#0891B2,stroke-width:2px,color:#0F172A,stroke-width:4px,font-weight:bold
+  classDef next fill:#FFFFFF,stroke:#64748B,stroke-width:2px,color:#0F172A
+  classDef later fill:#F1F5F9,stroke:#CBD5E1,stroke-width:2px,color:#0F172A,stroke-dasharray:6 4,color:#5B6474
+  classDef lane fill:#0F172A,stroke:#0F172A,stroke-width:2px,color:#0F172A,color:#F8FAFC,font-weight:bold
+  classDef note fill:#FFFFFF,stroke:#CBD5E1,stroke-width:2px,color:#0F172A,stroke-width:1px,color:#5B6474
+  classDef slice fill:#F8FAFC,stroke:#F8FAFC,color:#0F172A,font-weight:bold
+
+  space a0("Sign in") a1("Collect recipes") a2("Plan the week") a3("Shop")
+  r0("Walking skeleton (done)") s00("One hard-coded user") s01("Add a recipe by title") s02("See recipes in a list") space
+  r1("Plan a week (now)") space s11("Ingredients on a recipe") s12("Put recipes on days") s13("List from the plan")
+  r2("Real accounts (next)") s20("Email magic link") space:3
+  r3("Import from a link (next)") space s31("Paste a link, get a recipe") space:2
+  r4("Later (fog)") f0("Share a plan with a household"):2 f1("Pantry: what is already at home"):2
+
+  class a0,a1,a2,a3 lane
+  class r0,r1,r2,r3,r4 slice
+  class s00,s01,s02 done
+  class s11,s12,s13 now
+  class s20,s31 next
+  class f0,f1 later

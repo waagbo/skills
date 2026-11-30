@@ -1,0 +1,3 @@
+interface:
+  display_name: "Diagramming"
+  short_description: "Diagrams as source files with PNG renders beside them"

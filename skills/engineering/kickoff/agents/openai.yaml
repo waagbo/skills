@@ -1,0 +1,5 @@
+interface:
+  display_name: "Kickoff"
+  short_description: "Story map, tech baseline and walking skeleton in one session"
+policy:
+  allow_implicit_invocation: false

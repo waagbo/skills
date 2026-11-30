@@ -92,19 +92,24 @@ Re-run both commands to update.
 npx skills@latest add mattpocock/skills -a <agent>  # cursor, opencode, devin, windsurf, amp, pi; omit -a to choose
 ```
 
-When the installer asks which skills to take, include `setup-matt-pocock-skills`. To update, run `npx skills@latest update`, and re-run `add` to pick up new skills.
+When the installer asks which skills to take, include `setup-agent-skills`. To update, run `npx skills@latest update`, and re-run `add` to pick up new skills.
 
 </details>
 
-### 2. Run `/setup-matt-pocock-skills`
+### 2. Run `/setup-agent-skills`
 
 In your agent, run it once per repo. It will:
 
 - Ask you which issue tracker you want to use (GitHub, GitLab, local files, or anything else you describe)
 - Ask you what labels you apply to tickets when you triage them (`/triage` uses labels)
 - Ask you where you want to save any docs we create
+- Ask you which diagram tool to draw with (draw.io by default, or Mermaid) and which theme the diagrams wear
 
-### 3. Bam - you're ready to go.
+### 3. Run `/kickoff`, then `/slice`
+
+`/kickoff` takes an idea to running code in one session: a story map, a technical baseline, and a walking skeleton. `/slice` then builds one slice at a time, each ending in a demo that reshapes the map.
+
+![The story map: activities left to right, slices top to bottom](./skills/engineering/mapping/examples/story-map.png)
 
 ## Why These Skills Exist
 
@@ -198,9 +203,25 @@ For debugging, I've also built a **[`/diagnosing-bugs`](./skills/engineering/dia
 
 This is built in to every layer of these skills:
 
-- [`/to-spec`](./skills/engineering/to-spec/SKILL.md) quizzes you about which modules you're touching before creating a spec
+- [`/slice`](./skills/engineering/slice/SKILL.md) draws the structure a slice changes and agrees the seams with you before building it
+- [`/tdd`](./skills/engineering/tdd/SKILL.md) tests only at those pre-agreed seams
 
 And crucially, [`/improve-codebase-architecture`](./skills/engineering/improve-codebase-architecture/SKILL.md) surveys a codebase for deepening opportunities and hands you the candidates. I recommend running it on your codebase once every few days. It is a survey, not a rescue: on a genuinely old codebase it will find real candidates, but it won't untangle the mud for you.
+
+### #5: We Planned For Days Before Writing A Line
+
+> "Responding to change over following a plan"
+>
+> [Manifesto for Agile Software Development](https://agilemanifesto.org/)
+
+**The Problem**: A grilling session that must resolve every branch, a spec that must cover every story, a full set of tickets cut before anything runs. Each step is sensible, and together they are a waterfall: days of discussion with an agent, and the first running software arrives last, when it is most expensive to be wrong.
+
+**The Fix** is to plan in the same unit you build in: the **slice**.
+
+- [`/kickoff`](./skills/engineering/kickoff/SKILL.md) gets from idea to a running **walking skeleton** in one session. It decides only what the first slice needs.
+- [`/slice`](./skills/engineering/slice/SKILL.md) is the loop: just enough questions, a picture, the code, a demo. What you say at the demo re-plans the rest.
+- Three living files carry the project between sessions, so nothing has to be decided up front to be remembered: [`MAP.md`](./skills/engineering/mapping/SKILL.md) (the story map), [`TECH.md`](./skills/engineering/tech-stack/SKILL.md) (the stack, the technical requirements, the feedback loops) and `GLOSSARY.md`.
+- The plan is drawn, never only described: [`/diagramming`](./skills/engineering/diagramming/SKILL.md) keeps draw.io or Mermaid sources with PNG renders beside them, in one theme.
 
 ### Summary
 
@@ -216,16 +237,16 @@ Skills I use daily for code work.
 
 **User-invoked**
 
-- **[ask-matt](./skills/engineering/ask-matt/SKILL.md)**: Ask which skill or flow fits your situation. A router over the user-invoked skills in this repo.
+- **[ask-agent](./skills/engineering/ask-agent/SKILL.md)**: Ask which skill or flow fits your situation. A router over the user-invoked skills in this repo.
 - **[grill-with-docs](./skills/engineering/grill-with-docs/SKILL.md)**: Grilling session that also builds your project's domain model, sharpening terminology and updating `GLOSSARY.md` and ADRs inline.
 - **[triage](./skills/engineering/triage/SKILL.md)**: Move issues through a state machine of triage roles.
 - **[improve-codebase-architecture](./skills/engineering/improve-codebase-architecture/SKILL.md)**: Scan a codebase for deepening opportunities, present them as a visual HTML report, then grill through whichever one you pick.
-- **[setup-matt-pocock-skills](./skills/engineering/setup-matt-pocock-skills/SKILL.md)**: Configure this repo for the engineering skills (issue tracker, triage labels, domain doc layout). Run once per repo before using the other engineering skills.
-- **[to-spec](./skills/engineering/to-spec/SKILL.md)**: Turn the current conversation into a spec and publish it to the issue tracker. No interview, just synthesizes what you've already discussed.
-- **[to-tickets](./skills/engineering/to-tickets/SKILL.md)**: Break any plan, spec, or conversation into a set of tracer-bullet tickets, each declaring its blocking edges, written as text in a local file, or as native blocking links on a real tracker.
-- **[implement](./skills/engineering/implement/SKILL.md)**: Build the work described by a spec or set of tickets, driving `/tdd` at pre-agreed seams and closing out with `/code-review` before committing.
-- **[implement-spec](./skills/engineering/implement-spec/SKILL.md)**: Implement a whole spec on one integration branch. Works the tickets as a task graph, running implementer subagents across the ready frontier for maximum concurrency, then closes out with `/code-review`.
-- **[wayfinder](./skills/engineering/wayfinder/SKILL.md)**: Plan a huge chunk of work, more than one agent session can hold, as a shared map of decision tickets on the issue tracker, and resolve them one at a time until the way to the destination is clear.
+- **[setup-agent-skills](./skills/engineering/setup-agent-skills/SKILL.md)**: Configure this repo for the engineering skills (issue tracker, triage labels, domain doc layout, diagram tool and theme). Run once per repo before using the other engineering skills.
+- **[kickoff](./skills/engineering/kickoff/SKILL.md)**: Start a project or a large effort in one session: a story map in `MAP.md`, a technical baseline in `TECH.md`, and a running walking skeleton.
+- **[slice](./skills/engineering/slice/SKILL.md)**: Build the next slice from `MAP.md` end to end: just enough questions, a picture, the code via `/tdd` and `/code-review`, a demo, and an updated map.
+- **[to-tickets](./skills/engineering/to-tickets/SKILL.md)**: Break a slice, plan, or conversation into a set of tracer-bullet tickets, each declaring its blocking edges, written as text in a local file, or as native blocking links on a real tracker.
+- **[implement](./skills/engineering/implement/SKILL.md)**: Build the work described by a slice, an issue, or a set of tickets, driving `/tdd` at pre-agreed seams and closing out with `/code-review` before committing.
+- **[implement-spec](./skills/engineering/implement-spec/SKILL.md)**: Implement a ticketed slice on one integration branch. Works the tickets as a task graph, running implementer subagents across the ready frontier for maximum concurrency, then closes out with `/code-review`.
 - **[retro](./skills/engineering/retro/SKILL.md)**: Suggest improvements to the coding agent's environment (navigation, automated checks, coding standards, steering files, tooling) after a session, most severe first.
 
 **Model-invoked**
@@ -234,6 +255,9 @@ Skills I use daily for code work.
 - **[diagnosing-bugs](./skills/engineering/diagnosing-bugs/SKILL.md)**: Disciplined diagnosis loop for hard bugs and performance regressions: build a feedback loop that goes red on this bug → minimise → hypothesise → instrument → fix → regression-test.
 - **[research](./skills/engineering/research/SKILL.md)**: Investigate a question against high-trust primary sources and capture the findings as a cited Markdown file in the repo, run as a background agent.
 - **[tdd](./skills/engineering/tdd/SKILL.md)**: Test-driven development with a red-green-refactor loop. Builds features or fixes bugs one vertical slice at a time.
+- **[mapping](./skills/engineering/mapping/SKILL.md)**: Build and maintain the project's story map in `MAP.md`: the destination, the slices as Now, Next, Later and Done, and the order they are built in.
+- **[tech-stack](./skills/engineering/tech-stack/SKILL.md)**: Build and maintain the project's technical baseline in `TECH.md`: the stack with a why and a door per choice, technical requirements that each name their check, and the feedback-loop commands.
+- **[diagramming](./skills/engineering/diagramming/SKILL.md)**: Draw and maintain diagrams as source files (draw.io or Mermaid) with a PNG render beside each, styled from one of four themes.
 - **[domain-modeling](./skills/engineering/domain-modeling/SKILL.md)**: Actively build and sharpen a project's domain model: challenge terms against the glossary, stress-test with edge-case scenarios, and update `GLOSSARY.md` and ADRs inline.
 - **[codebase-design](./skills/engineering/codebase-design/SKILL.md)**: Shared discipline and vocabulary for designing deep modules: a lot of behaviour behind a small interface, placed at a clean seam, testable through that interface.
 - **[code-review](./skills/engineering/code-review/SKILL.md)**: Two-axis review of the diff since a fixed point: **Standards** (does it follow the repo's coding standards, plus a Fowler smell baseline?) and **Spec** (does it faithfully implement the originating issue/spec?), run as parallel sub-agents so neither pollutes the other.
@@ -254,5 +278,5 @@ General workflow tools, not code-specific.
 
 **Model-invoked**
 
-- **[grilling](./skills/productivity/grilling/SKILL.md)**: Interview the user relentlessly about a plan, decision, or idea until every branch of the design tree is resolved. The reusable interview primitive behind `grill-me`, `grill-with-docs`, `triage`, `wayfinder` and `improve-codebase-architecture`.
+- **[grilling](./skills/productivity/grilling/SKILL.md)**: Interview the user relentlessly about a plan, decision, or idea until every branch of the design tree is asked, assumed or parked. It stays inside a scope, asks only one-way doors, and sketches structural options. The reusable interview primitive behind `kickoff`, `slice`, `grill-me`, `grill-with-docs`, `triage` and `improve-codebase-architecture`.
 - **[writing-for-agents](./skills/productivity/writing-for-agents/SKILL.md)**: Writing documents for agents: skills, AGENTS.md/CLAUDE.md, and any doc an agent reaches by a pointer.

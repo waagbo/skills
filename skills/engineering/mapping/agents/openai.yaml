@@ -1,0 +1,3 @@
+interface:
+  display_name: "Mapping"
+  short_description: "Keep the story map and its slices in MAP.md"
