@@ -10,16 +10,18 @@ Work the tree in **rounds**. The **frontier** is every decision whose prerequisi
 Format a round like so:
 
 ```
-❓ **Q1** - **<question title>**: <question body, might be multiple paragraphs, including multiple choices>
+❓ **Q<n>** - **<question title>**: <question body, might be multiple paragraphs, including multiple choices>
 
 ➡️ <your recommended answer>
 
 ---
 
-❓ **Q2** - **<question title>**: <question body, might be multiple paragraphs, including multiple choices>
+❓ **Q<n+1>** - **<question title>**: <question body, might be multiple paragraphs, including multiple choices>
 
 ➡️ <your recommended answer>
 ```
+
+Question numbers run in **one sequence for the whole conversation**. The first round opens at Q1, and every later round carries on from the last number used: after a round that ended on Q3, the next opens at Q4. This holds when another skill starts a new round or a new scope, so "Q7" names one question for as long as the conversation lasts.
 
 Word each question so "yes" accepts your recommended answer.
 
@@ -37,8 +39,10 @@ Sort every frontier decision by its **door** before the round goes out.
 ```
 **Assumed** (two-way doors, overrule any by number)
 
-A1 - <decision>: <what you took>
+A<n> - <decision>: <what you took>
 ```
+
+Assumed entries are numbered the same way as questions: one sequence, carried on from round to round.
 
 When you cannot tell which door a decision is, ask it.
 
