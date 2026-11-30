@@ -51,3 +51,11 @@ On Codex 0.161.0, the `@mattpocock` marketplace install loads the promoted model
 `@mattpocock` is now the lead route on Codex, Copilot and VS Code, at the cost of a one-time opt-in on Copilot. Claude Code stays on `claude-plugins-official`, as in the 2026-08-05 update, because it auto-updates by default and needs no `marketplace add`.
 
 The version invariant above now applies to every managed route. `npm run version` already keeps it by running `scripts/sync-plugin-version.mjs`. `marketplace.json` has no `version` field, so it can't drift.
+
+## Update, 2026-11-30
+
+This repo is now a detached fork of `mattpocock/skills`, published from `waagbo/skills` as the plugin `agile-agent-skills` in a marketplace named `waagbo`. The original decision stands: ship a plugin curated to the promoted set, with skills.sh as the universal installer.
+
+What no longer applies here is everything above about `claude-plugins-official`. That listing belongs to upstream's plugin, so on Claude Code this fork goes back to the `marketplace add` then `install` path of the original decision, and `.claude-plugin/marketplace.json` is the lead route again, not a fallback. The install wording lives in [.agents/install-block.md](../install-block.md).
+
+None of the install routes has been re-run against `waagbo/skills` since the rename.

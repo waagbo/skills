@@ -1,30 +1,22 @@
-<p>
-  <a href="https://www.aihero.dev/s/skills-newsletter">
-    <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="https://res.cloudinary.com/total-typescript/image/upload/v1777382277/skills-repo-dark_2x.png">
-      <source media="(prefers-color-scheme: light)" srcset="https://res.cloudinary.com/total-typescript/image/upload/v1777382277/skill-repo-light_2x.png">
-      <img alt="Skills" src="https://res.cloudinary.com/total-typescript/image/upload/v1777382277/skill-repo-light_2x.png" width="369">
-    </picture>
-  </a>
-</p>
+# Agile Agent Skills
 
-# Skills For Real Engineers
+Agent skills for building software the agile way: decide just enough, get to running code, and let each demo re-plan the rest.
 
-[![skills.sh](https://skills.sh/b/mattpocock/skills)](https://skills.sh/mattpocock/skills)
+## A fork, with a different focus
 
-My agent skills that I use every day to do real engineering - not vibe coding.
+This is a fork of [Matt Pocock's skills](https://github.com/mattpocock/skills) ([aihero.dev/skills](https://www.aihero.dev/skills)). The original set gives a coding agent structure: a grilling interview to align on what to build, a shared domain language, test-driven development, and care for the design of the code. All of that is kept here, and the credit for it belongs upstream.
 
-Developing real applications is hard. Approaches like GSD, BMAD, and Spec-Kit try to help by owning the process. But while doing so, they take away your control and make bugs in the process hard to resolve.
+What changes is the shape of the flow. Upstream plans first: grill until every branch is resolved, write the spec, cut the tickets, then implement. That is thorough, and it can take days of discussion before anything runs. This fork plans in the same unit it builds in, the **slice**, and puts three things at the centre:
 
-These skills are designed to be small, easy to adapt, and composable. They work with any model. They're based on decades of engineering experience. Hack around with them. Make them your own. Enjoy.
+- **Agile by default.** [`/kickoff`](./skills/engineering/kickoff/SKILL.md) reaches a running walking skeleton in one session. [`/slice`](./skills/engineering/slice/SKILL.md) then builds one slice at a time, and each ends in a demo that reshapes the plan.
+- **The tech stack is written down.** [`TECH.md`](./skills/engineering/tech-stack/SKILL.md) holds the stack with a why per choice, technical requirements that each name the check that verifies them, and the feedback-loop commands the agent runs.
+- **The plan is drawn.** [`MAP.md`](./skills/engineering/mapping/SKILL.md) holds a story map of the slices, and every diagram is a [draw.io or Mermaid source](./skills/engineering/diagramming/SKILL.md) with a PNG render beside it, in one theme.
 
-If you want to keep up with changes to these skills, and any new ones I create, you can join ~60,000 other devs on my newsletter:
-
-[Sign Up To The Newsletter](https://www.aihero.dev/s/skills-newsletter)
+The skills are still small, easy to adapt, and composable, and they work with any model. Sections #1 to #4 of [Why These Skills Exist](#why-these-skills-exist) are the upstream author's reasoning in his own words, and they still hold. Section #5 is what this fork adds.
 
 ## Installation (30-second setup)
 
-A plugin updates itself. [skills.sh](https://skills.sh/mattpocock/skills) copies editable files into your project, and you update them by hand. Pick one per agent, because installing both gives you every skill twice.
+A plugin is a managed bundle that updates from this repo. [skills.sh](https://skills.sh) copies editable files into your project, and you update them by hand. Pick one per agent, because installing both gives you every skill twice.
 
 ### 1. Get the skills
 
@@ -32,10 +24,11 @@ A plugin updates itself. [skills.sh](https://skills.sh/mattpocock/skills) copies
 <summary><strong>Claude Code</strong></summary>
 
 ```bash
-claude plugin install mattpocock-skills@claude-plugins-official
+claude plugin marketplace add waagbo/skills
+claude plugin install agile-agent-skills@waagbo
 ```
 
-Updates itself by default.
+To update, run `claude plugin marketplace update waagbo`, then `claude plugin update agile-agent-skills@waagbo`. Or turn on auto-update for the `waagbo` marketplace under `/plugin`.
 
 </details>
 
@@ -43,8 +36,8 @@ Updates itself by default.
 <summary><strong>Codex</strong></summary>
 
 ```bash
-codex plugin marketplace add mattpocock/skills
-codex plugin add mattpocock-skills@mattpocock
+codex plugin marketplace add waagbo/skills
+codex plugin add agile-agent-skills@waagbo
 ```
 
 Updates itself at startup.
@@ -55,8 +48,8 @@ Updates itself at startup.
 <summary><strong>GitHub Copilot</strong> (CLI and VS Code)</summary>
 
 ```bash
-copilot plugin marketplace add mattpocock/skills
-copilot plugin install mattpocock-skills@mattpocock
+copilot plugin marketplace add waagbo/skills
+copilot plugin install agile-agent-skills@waagbo
 ```
 
 Then, once, add to `~/.copilot/settings.json`:
@@ -64,12 +57,12 @@ Then, once, add to `~/.copilot/settings.json`:
 ```json
 {
   "extraKnownMarketplaces": {
-    "mattpocock": { "source": { "source": "github", "repo": "mattpocock/skills" }, "autoUpdate": true }
+    "waagbo": { "source": { "source": "github", "repo": "waagbo/skills" }, "autoUpdate": true }
   }
 }
 ```
 
-In VS Code, run **Chat: Install Plugin From Source** and enter `https://github.com/mattpocock/skills`. It updates daily.
+In VS Code, run **Chat: Install Plugin From Source** and enter `https://github.com/waagbo/skills`. It updates daily.
 
 </details>
 
@@ -77,8 +70,8 @@ In VS Code, run **Chat: Install Plugin From Source** and enter `https://github.c
 <summary><strong>Gemini CLI</strong> (manual updates)</summary>
 
 ```bash
-gemini skills install https://github.com/mattpocock/skills.git --path skills/engineering
-gemini skills install https://github.com/mattpocock/skills.git --path skills/productivity
+gemini skills install https://github.com/waagbo/skills.git --path skills/engineering
+gemini skills install https://github.com/waagbo/skills.git --path skills/productivity
 ```
 
 Re-run both commands to update.
@@ -89,7 +82,7 @@ Re-run both commands to update.
 <summary><strong>Any other agent, or editable files</strong> (manual updates)</summary>
 
 ```bash
-npx skills@latest add mattpocock/skills -a <agent>  # cursor, opencode, devin, windsurf, amp, pi; omit -a to choose
+npx skills@latest add waagbo/skills -a <agent>  # cursor, opencode, devin, windsurf, amp, pi; omit -a to choose
 ```
 
 When the installer asks which skills to take, include `setup-agent-skills`. To update, run `npx skills@latest update`, and re-run `add` to pick up new skills.
@@ -113,7 +106,7 @@ In your agent, run it once per repo. It will:
 
 ## Why These Skills Exist
 
-I built these skills as a way to fix common failure modes I see with Claude Code, Codex, and other coding agents.
+These skills exist to fix common failure modes of Claude Code, Codex, and other coding agents. The first four are the upstream author's, in the first person; the fifth is this fork's.
 
 ### #1: The Agent Didn't Do What I Want
 
@@ -225,7 +218,7 @@ And crucially, [`/improve-codebase-architecture`](./skills/engineering/improve-c
 
 ### Summary
 
-Software engineering fundamentals matter more than ever. These skills are my best effort at condensing these fundamentals into repeatable practices, to help you ship the best apps of your career. Enjoy.
+Software engineering fundamentals matter more than ever. These skills condense them into repeatable practices, and this fork arranges those practices into a loop short enough that running software, not a plan, is what you react to.
 
 ## Reference
 
@@ -233,7 +226,7 @@ These split on one axis: who can invoke them. **User-invoked** skills are reacha
 
 ### Engineering
 
-Skills I use daily for code work.
+Daily code work.
 
 **User-invoked**
 
